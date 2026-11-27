@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin1963.html
+
+Sitemap: https://gaga050819.github.io/Polandsite3school/sitemap.xml
