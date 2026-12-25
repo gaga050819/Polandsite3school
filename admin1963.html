@@ -7,7 +7,7 @@
 <title>Панель керування :: Польська суботня школа ім. св. королеви Ядвіги</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=2">
 <link rel="shortcut icon" href="assets/icons/favicon.ico?v=2">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @keyframes cardEntrance{0%{opacity:0;transform:translateY(30px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
@@ -544,7 +544,7 @@ textarea.admin-input{min-height:95px;resize:vertical}
   </div>
 </div>
 
-<script src="assets/js/site.js?v=6"></script>
+<script src="assets/js/site.js?v=7"></script>
 <script>
 (function() {
   var DEFAULT_EMAILS = [
@@ -872,14 +872,14 @@ textarea.admin-input{min-height:95px;resize:vertical}
   }
 
   var SAMPLE_GALLERY_PHOTOS = [
-    { src: 'assets/img/img_54_viber_image2-4.jpg', title: 'Світлина 1' },
-    { src: 'assets/img/img_64_viber_image5_-_______-______-7.jpg', title: 'Світлина 2' },
-    { src: 'assets/img/img_76_611DDE80-A139-4166-9CD3-06B0FB924C34.jpeg', title: 'Світлина 3' },
-    { src: 'assets/img/img_88_4F9A35B3-61D5-4EED-AEAC-263EDE0D0337.jpeg', title: 'Світлина 4' },
-    { src: 'assets/img/img_100_9A028132-F328-4202-8F97-DDBC80853691.jpeg', title: 'Світлина 5' },
-    { src: 'assets/img/img_112_D2436A37-B290-4159-9CDC-1DA1E65EFC73.jpeg', title: 'Світлина 6' },
-    { src: 'assets/img/img_124_E572BA62-58A2-4014-9AE8-958B943A1259.jpeg', title: 'Світлина 7' },
-    { src: 'assets/img/img_136_97DE4C8A-0DBA-45AE-88CE-2E31D8D27C8F.jpeg', title: 'Світлина 8' }
+    { src: 'assets/img/web/img_54_viber_image2-4.webp', title: 'Світлина 1' },
+    { src: 'assets/img/web/img_64_viber_image5_-_______-______-7.webp', title: 'Світлина 2' },
+    { src: 'assets/img/web/img_76_611DDE80-A139-4166-9CD3-06B0FB924C34.webp', title: 'Світлина 3' },
+    { src: 'assets/img/web/img_88_4F9A35B3-61D5-4EED-AEAC-263EDE0D0337.webp', title: 'Світлина 4' },
+    { src: 'assets/img/web/img_100_9A028132-F328-4202-8F97-DDBC80853691.webp', title: 'Світлина 5' },
+    { src: 'assets/img/web/img_112_D2436A37-B290-4159-9CDC-1DA1E65EFC73.webp', title: 'Світлина 6' },
+    { src: 'assets/img/web/img_124_08B09F6A-5C63-481B-8A32-A801E423EF16.webp', title: 'Світлина 7' },
+    { src: 'assets/img/web/img_136_9545145E-3ABD-4F9C-AA01-A94520B500CD.webp', title: 'Світлина 8' }
   ];
 
   function renderPhotosList() {
@@ -909,7 +909,7 @@ textarea.admin-input{min-height:95px;resize:vertical}
     allList.forEach(function(photo) {
       var card = document.createElement('div');
       card.className = 'admin-photo-card';
-      card.innerHTML = '<img class="admin-photo-thumb" src="' + photo.src + '" alt="' + photo.title + '"><div class="admin-photo-info"><div class="admin-photo-name">' + photo.title + '</div><button type="button" class="admin-photo-del">Видалити з сайту</button></div>';
+      card.innerHTML = '<img class="admin-photo-thumb" src="' + window.schoolEsc(photo.src) + '" alt="' + window.schoolEsc(photo.title) + '"><div class="admin-photo-info"><div class="admin-photo-name">' + window.schoolEsc(photo.title) + '</div><button type="button" class="admin-photo-del">Видалити з сайту</button></div>';
       
       var delBtn = card.querySelector('.admin-photo-del');
       delBtn.addEventListener('click', function() {
@@ -936,7 +936,7 @@ textarea.admin-input{min-height:95px;resize:vertical}
       li.className = 'email-row';
       var left = document.createElement('span');
       left.className = 'email-name';
-      left.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--red)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' + em;
+      left.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--red)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' + window.schoolEsc(em);
       li.appendChild(left);
       if (list.length > 1) {
         var delBtn = document.createElement('button');
@@ -1079,6 +1079,8 @@ textarea.admin-input{min-height:95px;resize:vertical}
   });
   applyPhotoModalBtn.addEventListener('click', function() {
     if (targetImageForModal && livePhotoModalPreview.src) {
+      targetImageForModal.removeAttribute('srcset');
+      targetImageForModal.removeAttribute('sizes');
       targetImageForModal.src = livePhotoModalPreview.src;
     }
     livePhotoModal.style.display = 'none';
@@ -1669,19 +1671,14 @@ textarea.admin-input{min-height:95px;resize:vertical}
       honeypot: ''
     };
 
-    fetch(scriptUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function() {
-      testAlert.className = 'admin-alert success';
+    window.schoolSend(scriptUrl, payload).then(function(result) {
+      testAlert.className = 'admin-alert ' + (result === 'ok' ? 'success' : 'error');
       testAlert.style.display = 'flex';
-      testAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Тестову заявку успішно надіслано в Google Таблицю!</div>';
-    }).catch(function(err) {
-      testAlert.className = 'admin-alert error';
-      testAlert.style.display = 'flex';
-      testAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>Помилка надсилання: ' + err.message + '</div>';
+      testAlert.textContent = result === 'ok'
+        ? 'Сервер підтвердив отримання тестової заявки.'
+        : (result === 'unknown'
+          ? 'Запит надіслано, але відповідь скрипта прочитати не вдалося. Перевірте, чи з\'явився рядок у Google Таблиці.'
+          : 'Помилка: тестову заявку не прийнято.');
     });
   });
 
@@ -1815,7 +1812,7 @@ textarea.admin-input{min-height:95px;resize:vertical}
       var category = categorySelect.value;
       var date = dateInput.value.trim();
       var text = textInput.value.trim();
-      var photo = currentPhotoData || photoUrlInput.value.trim() || 'assets/img/img_45_IMG_6320.jpeg';
+      var photo = currentPhotoData || photoUrlInput.value.trim() || 'assets/img/web/img_45_IMG_6320.webp';
 
       if (!title || !text) {
         alert('Будь ласка, заповніть заголовок та текст новини.');
@@ -1883,18 +1880,18 @@ textarea.admin-input{min-height:95px;resize:vertical}
 
       var html = '';
       all.forEach(function(item) {
-        var thumb = item.photo || 'assets/img/img_45_IMG_6320.jpeg';
+        var thumb = window.schoolEsc(item.photo || 'assets/img/web/img_45_IMG_6320.webp');
         html += '<div class="admin-photo-card" style="display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)">' +
           '<div style="position:relative;height:160px;overflow:hidden;background:#e2e8f0">' +
-            '<img src="' + thumb + '" alt="' + item.title + '" style="width:100%;height:100%;object-fit:cover">' +
-            '<span style="position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px">' + (item.category || 'Подія') + '</span>' +
+            '<img src="' + thumb + '" alt="' + window.schoolEsc(item.title) + '" style="width:100%;height:100%;object-fit:cover">' +
+            '<span style="position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px">' + window.schoolEsc(item.category || 'Подія') + '</span>' +
           '</div>' +
           '<div style="padding:14px;display:flex;flex-direction:column;flex:1;gap:6px">' +
-            '<div style="font-size:.78rem;color:var(--ink-soft);font-weight:600">' + (item.date || '') + '</div>' +
-            '<div style="font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:6px">' + item.title + '</div>' +
+            '<div style="font-size:.78rem;color:var(--ink-soft);font-weight:600">' + window.schoolEsc(item.date) + '</div>' +
+            '<div style="font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:6px">' + window.schoolEsc(item.title) + '</div>' +
             '<div style="margin-top:auto;display:flex;gap:8px;padding-top:10px">' +
-              '<button type="button" class="btn sm ghost edit-news-btn" data-id="' + item.id + '" style="flex:1;color:var(--ink);border-color:var(--line)">Редагувати</button>' +
-              '<button type="button" class="btn sm ghost del-news-btn" data-id="' + item.id + '" style="color:var(--red);border-color:var(--line)">Видалити</button>' +
+              '<button type="button" class="btn sm ghost edit-news-btn" data-id="' + window.schoolEsc(item.id) + '" style="flex:1;color:var(--ink);border-color:var(--line)">Редагувати</button>' +
+              '<button type="button" class="btn sm ghost del-news-btn" data-id="' + window.schoolEsc(item.id) + '" style="color:var(--red);border-color:var(--line)">Видалити</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -2015,15 +2012,15 @@ textarea.admin-input{min-height:95px;resize:vertical}
           : '<span style="background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700">Опубліковано</span>';
 
         var stars = '★'.repeat(r.rating || 5);
-        var photoSrc = r.photo || 'assets/icons/school-emblem.jpg';
+        var photoSrc = window.schoolEsc(r.photo || 'assets/icons/school-emblem.jpg');
 
         var actionBtns = '';
         if (r.isPending) {
-          actionBtns = '<button type="button" class="btn sm" data-approve="' + r.id + '" style="background:#16a34a;border-color:#16a34a;padding:6px 14px;font-size:.82rem">Схвалити</button>' +
-                       '<button type="button" class="btn sm ghost" data-delete="' + r.id + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
+          actionBtns = '<button type="button" class="btn sm" data-approve="' + window.schoolEsc(r.id) + '" style="background:#16a34a;border-color:#16a34a;padding:6px 14px;font-size:.82rem">Схвалити</button>' +
+                       '<button type="button" class="btn sm ghost" data-delete="' + window.schoolEsc(r.id) + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
         } else if (!r.isDefault) {
-          actionBtns = '<button type="button" class="btn sm ghost" data-unapprove="' + r.id + '" style="padding:6px 12px;font-size:.82rem">Приховати</button>' +
-                       '<button type="button" class="btn sm ghost" data-delete-approved="' + r.id + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
+          actionBtns = '<button type="button" class="btn sm ghost" data-unapprove="' + window.schoolEsc(r.id) + '" style="padding:6px 12px;font-size:.82rem">Приховати</button>' +
+                       '<button type="button" class="btn sm ghost" data-delete-approved="' + window.schoolEsc(r.id) + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
         } else {
           actionBtns = '<span style="font-size:.76rem;color:var(--ink-soft);opacity:.8">Базовий відгук</span>';
         }
@@ -2033,17 +2030,17 @@ textarea.admin-input{min-height:95px;resize:vertical}
             '<div style="display:flex;align-items:center;gap:12px">' +
               '<img src="' + photoSrc + '" style="width:42px;height:42px;border-radius:50%;object-fit:cover" onerror="this.src=\'assets/icons/school-emblem.jpg\'">' +
               '<div>' +
-                '<div style="font-weight:700;font-size:.95rem;color:var(--ink)">' + r.name + ' <span style="font-size:.8rem;color:var(--ink-soft);font-weight:400">(' + (r.email || 'без пошти') + ')</span></div>' +
+                '<div style="font-weight:700;font-size:.95rem;color:var(--ink)">' + window.schoolEsc(r.name) + ' <span style="font-size:.8rem;color:var(--ink-soft);font-weight:400">(' + window.schoolEsc(r.email || 'без пошти') + ')</span></div>' +
                 '<div style="display:flex;align-items:center;gap:8px;margin-top:2px">' +
-                  '<span style="font-size:.76rem;font-weight:700;color:var(--red)">' + (r.badgeLabel || r.badge || 'Учень') + '</span>' +
+                  '<span style="font-size:.76rem;font-weight:700;color:var(--red)">' + window.schoolEsc(r.badgeLabel || r.badge || 'Учень') + '</span>' +
                   '<span style="color:#f59e0b;font-size:.85rem">' + stars + '</span>' +
-                  '<span style="font-size:.74rem;color:var(--ink-soft)">' + (r.date || '') + '</span>' +
+                  '<span style="font-size:.74rem;color:var(--ink-soft)">' + window.schoolEsc(r.date) + '</span>' +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:8px">' + statusBadge + '</div>' +
           '</div>' +
-          '<div style="font-size:.9rem;line-height:1.5;color:var(--ink);background:var(--surface);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">' + r.text + '</div>' +
+          '<div style="font-size:.9rem;line-height:1.5;color:var(--ink);background:var(--surface);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">' + window.schoolEsc(r.text) + '</div>' +
           '<div style="display:flex;justify-content:flex-end;gap:8px">' + actionBtns + '</div>' +
         '</div>';
       });
