@@ -65,6 +65,49 @@
   }
   applySavedPageContent();
 
+  // Екранує текст перед вставкою в HTML
+  function esc(val) {
+    return String(val === undefined || val === null ? '' : val).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  window.schoolEsc = esc;
+
+  // Надсилає дані в Google Apps Script. Результат:
+  // 'ok' - сервер відповів; 'error' - сервер повідомив про помилку або немає мережі;
+  // 'unknown' - відповідь прочитати не вдалося, тож отримання не підтверджено.
+  window.schoolSend = function (url, payload) {
+    if (navigator.onLine === false) return Promise.resolve('error');
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    };
+    if (controller) opts.signal = controller.signal;
+    return fetch(url, opts).then(function (res) {
+      if (!res.ok) return 'error';
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        if (data && typeof data === 'object') {
+          var status = String(data.status || data.result || '').toLowerCase();
+          if (data.error || data.success === false || data.ok === false || /error|fail|denied|unauthorized|forbidden|invalid/.test(status)) return 'error';
+          return 'ok';
+        }
+        // HTML - це сторінка входу або помилки Google, а не відповідь скрипта
+        if (/^\s*</.test(text)) return 'unknown';
+        return /error|unauthorized|forbidden|invalid/i.test(text) ? 'error' : 'ok';
+      });
+    }).catch(function () {
+      return 'unknown';
+    }).then(function (result) {
+      clearTimeout(timer);
+      return result;
+    });
+  };
+
   function setMenu(open) {
     body.classList.toggle('menu-open', open);
     if (toggle) {
@@ -376,51 +419,19 @@
       return re.test(val);
     }
 
-    function checkEmailExistence(email, cb) {
-      if (!checkFormat(email)) {
+    function checkEmail(email, cb) {
+      if (checkFormat(email)) {
+        cb(true, '');
+      } else {
         cb(false, 'Введіть коректну адресу пошти (наприклад, user@gmail.com)');
-        return;
       }
-      var controller = window.AbortController ? new AbortController() : null;
-      var timeoutId = setTimeout(function () {
-        if (controller) controller.abort();
-      }, 4000);
-      var opts = { method: 'GET' };
-      if (controller) opts.signal = controller.signal;
-
-      fetch('https://disify.com/api/email/' + encodeURIComponent(email), opts)
-        .then(function (res) {
-          clearTimeout(timeoutId);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data) {
-            if (data.format === false) {
-              cb(false, 'Невірний формат електронної пошти');
-              return;
-            }
-            if (data.dns === false) {
-              cb(false, 'Цей поштовий домен не існує або не приймає пошту');
-              return;
-            }
-            if (data.disposable === true) {
-              cb(false, 'Тимчасові одноразові адреси не приймаються');
-              return;
-            }
-          }
-          cb(true, '');
-        })
-        .catch(function () {
-          clearTimeout(timeoutId);
-          cb(true, '');
-        });
     }
 
     if (emailInput && emailError) {
       emailInput.addEventListener('blur', function () {
         var val = emailInput.value.trim();
         if (val) {
-          checkEmailExistence(val, function (valid, msg) {
+          checkEmail(val, function (valid, msg) {
             if (!valid) {
               emailError.textContent = msg;
               emailError.style.display = 'block';
@@ -576,10 +587,10 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Перевірка пошти...';
+        submitBtn.textContent = 'Надсилання...';
       }
 
-      checkEmailExistence(emailVal, function (valid, errorMsg) {
+      checkEmail(emailVal, function (valid, errorMsg) {
         if (!valid) {
           if (emailError) {
             emailError.textContent = errorMsg;
@@ -620,58 +631,35 @@
           honeypot: (honeypot ? honeypot.value : '')
         };
 
-        function onDone(success) {
+        window.schoolSend(GOOGLE_SHEET_URL, payload).then(function (result) {
           if (submitBtn) {
             submitBtn.disabled = false;
-            if (success) {
-              submitBtn.textContent = 'Успішно надіслано';
-              setTimeout(function () {
-                submitBtn.textContent = 'Надіслати повідомлення';
-              }, 4000);
-            } else {
-              submitBtn.textContent = 'Надіслати повідомлення';
-            }
+            submitBtn.textContent = 'Надіслати повідомлення';
           }
-          if (formStatus) {
-            formStatus.style.display = 'block';
-            if (success) {
-              formStatus.style.background = '#e8f5e9';
-              formStatus.style.color = '#1b5e20';
-              formStatus.style.border = '1px solid #a5d6a7';
-              formStatus.textContent = 'Успішно надіслано';
-              contactForm.reset();
-              setTimeout(function () {
-                formStatus.style.display = 'none';
-              }, 6000);
-            } else {
-              formStatus.style.background = '#ffebee';
-              formStatus.style.color = '#b71c1c';
-              formStatus.style.border = '1px solid #ef9a9a';
-              formStatus.textContent = 'Помилка при надсиланні. Спробуйте пізніше або зателефонуйте нам.';
-            }
+          if (result === 'ok') {
+            contactForm.reset();
+            var captchaBox = document.getElementById('contactCaptcha');
+            if (captchaBox) captchaBox.classList.remove('verified');
           }
-        }
-
-        if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('REPLACE_WITH')) {
-          fetch(GOOGLE_SHEET_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(payload)
-          })
-            .then(function () {
-              onDone(true);
-            })
-            .catch(function () {
-              onDone(false);
-            });
-        } else {
-          setTimeout(function () {
-            onDone(true);
-          }, 800);
-        }
+          if (!formStatus) return;
+          formStatus.style.display = 'block';
+          if (result === 'ok') {
+            formStatus.style.background = '#e8f5e9';
+            formStatus.style.color = '#1b5e20';
+            formStatus.style.border = '1px solid #a5d6a7';
+            formStatus.textContent = 'Дякуємо! Повідомлення надіслано.';
+          } else if (result === 'unknown') {
+            formStatus.style.background = '#fff8e1';
+            formStatus.style.color = '#7a4f01';
+            formStatus.style.border = '1px solid #ffe082';
+            formStatus.textContent = 'Не вдалося підтвердити, що повідомлення отримано. Щоб не втратити заявку, зателефонуйте нам: 096 9539 065.';
+          } else {
+            formStatus.style.background = '#ffebee';
+            formStatus.style.color = '#b71c1c';
+            formStatus.style.border = '1px solid #ef9a9a';
+            formStatus.textContent = 'Повідомлення не надіслано. Спробуйте ще раз або зателефонуйте нам: 096 9539 065.';
+          }
+        });
       });
     });
   }
@@ -1038,7 +1026,7 @@
         var bar = document.createElement('div');
         bar.id = 'siteAnnouncement';
         bar.className = 'site-announcement';
-        bar.innerHTML = '<span>' + data.announcement.text + '</span>';
+        bar.innerHTML = '<span>' + esc(data.announcement.text) + '</span>';
         var mainEl = document.querySelector('main');
         if (mainEl && mainEl.parentNode) {
           mainEl.parentNode.insertBefore(bar, mainEl);
@@ -1099,7 +1087,7 @@
             var card = document.createElement('div');
             card.className = 'gallery-card reveal in';
             card.setAttribute('data-lightbox', '');
-            card.innerHTML = '<img src="' + item.src + '" alt="' + (item.title || 'Фото') + '"><span class="gallery-badge">' + (item.title || ('Світлина +' + (idx + 1))) + '</span>';
+            card.innerHTML = '<img src="' + esc(item.src) + '" alt="' + esc(item.title || 'Фото') + '"><span class="gallery-badge">' + esc(item.title || ('Світлина +' + (idx + 1))) + '</span>';
             grid.insertBefore(card, grid.firstChild);
             card.addEventListener('click', function() {
               if (window.openLightboxWithSrc) {
@@ -1207,21 +1195,21 @@
           starsHtml += starSvg;
         }
 
-        var avatarSrc = item.photo || 'assets/icons/school-emblem.jpg';
+        var avatarSrc = esc(item.photo || 'assets/icons/school-emblem.jpg');
 
         html += '<div class="review-card reveal in">' +
           '<div class="review-top">' +
-            '<img class="review-avatar" src="' + avatarSrc + '" alt="' + item.name + '" onerror="this.src=\'assets/icons/school-emblem.jpg\'">' +
+            '<img class="review-avatar" src="' + avatarSrc + '" alt="' + esc(item.name) + '" onerror="this.src=\'assets/icons/school-emblem.jpg\'">' +
             '<div class="review-info">' +
-              '<div class="review-name">' + item.name + ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>' +
-              '<span class="review-badge">' + (item.badgeLabel || 'Випускник школи') + '</span>' +
+              '<div class="review-name">' + esc(item.name) + ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>' +
+              '<span class="review-badge">' + esc(item.badgeLabel || 'Випускник школи') + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="review-stars">' + starsHtml + '</div>' +
-          '<p class="review-text">' + item.text + '</p>' +
+          '<p class="review-text">' + esc(item.text) + '</p>' +
           '<div class="review-footer">' +
             '<span>Підтверджений відгук</span>' +
-            '<time>' + (item.date || '') + '</time>' +
+            '<time>' + esc(item.date) + '</time>' +
           '</div>' +
         '</div>';
       });
@@ -1390,6 +1378,7 @@
           status: 'pending'
         };
 
+        var submitLabel = submitBtn ? submitBtn.textContent : '';
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = 'Надсилання...';
@@ -1407,34 +1396,35 @@
         var rHpVal = rHoneypot ? rHoneypot.value : '';
 
         var GOOGLE_URL = 'https://script.google.com/macros/s/AKfycbz2jZP8Ab1ufSVX2M9_-3bcNmv6pbe4eaECdSX7qTmAHgQSmf7k3sbX84Z0xjv-E4lOyg/exec';
-        fetch(GOOGLE_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            type: 'review',
-            name: newReview.name,
-            email: newReview.email,
-            phone: 'Відгук (' + newReview.badgeLabel + ')',
-            message: 'Оцінка: ' + newReview.rating + '/5\n' + newReview.text,
-            date: newReview.date,
-            token: 'PSS_DROHOBYCZ_2026_SECURE',
-            honeypot: rHpVal
-          })
-        }).catch(function() {});
-
-        setTimeout(function() {
-          if (submitBtn) submitBtn.disabled = false;
-          form.reset();
-          if (msg) {
-            msg.style.display = 'block';
-            msg.style.background = '#f0fdf4';
-            msg.style.color = '#16a34a';
-            msg.textContent = 'Дякуємо! Ваш відгук успішно передано на модерацію. Після перевірки адміністратором він з\'явиться на сайті.';
+        window.schoolSend(GOOGLE_URL, {
+          type: 'review',
+          name: newReview.name,
+          email: newReview.email,
+          phone: 'Відгук (' + newReview.badgeLabel + ')',
+          message: 'Оцінка: ' + newReview.rating + '/5\n' + newReview.text,
+          date: newReview.date,
+          token: 'PSS_DROHOBYCZ_2026_SECURE',
+          honeypot: rHpVal
+        }).then(function (result) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitLabel;
           }
-          var sc = document.getElementById('reviewCaptcha');
-          if (sc) sc.classList.remove('verified');
-        }, 600);
+          if (result === 'ok') {
+            form.reset();
+            var sc = document.getElementById('reviewCaptcha');
+            if (sc) sc.classList.remove('verified');
+          }
+          if (!msg) return;
+          msg.style.display = 'block';
+          msg.style.background = result === 'ok' ? '#f0fdf4' : '#fef2f2';
+          msg.style.color = result === 'ok' ? '#16a34a' : 'var(--red)';
+          msg.textContent = result === 'ok'
+            ? 'Дякуємо! Ваш відгук передано на модерацію.'
+            : (result === 'unknown'
+              ? 'Не вдалося підтвердити, що відгук отримано.'
+              : 'Відгук не надіслано. Спробуйте ще раз пізніше.');
+        });
       });
     }
   }
@@ -1492,11 +1482,11 @@
 
       var html = '';
       list.forEach(function(item, idx) {
-        var thumb = item.photo || 'assets/img/img_45_IMG_6320.jpeg';
-        var badge = item.category || 'Подія';
-        var date = item.date || '';
-        var title = item.title || '';
-        var excerpt = item.excerpt || (item.text ? item.text.substring(0, 140) + '...' : '');
+        var thumb = esc(item.photo || 'assets/img/web/img_45_IMG_6320.webp');
+        var badge = esc(item.category || 'Подія');
+        var date = esc(item.date);
+        var title = esc(item.title);
+        var excerpt = esc(item.excerpt || (item.text ? item.text.substring(0, 140) + '...' : ''));
 
         html += '<article class="news-card reveal in" data-news-idx="' + idx + '">' +
           '<div class="news-thumb-box">' +
