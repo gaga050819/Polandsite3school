@@ -17,6 +17,7 @@
     body{padding-bottom:40px}
     .reveal,.hero p,.hero-actions{opacity:1!important;transform:none!important}
     .hero h1 em,.flag,.frame img{transform:none!important}
+    .hero h1 span{overflow:visible!important}
     .header{position:absolute!important}
     .header *{pointer-events:none}
     .faq-answer{max-height:none!important;padding:0 24px 22px!important}
@@ -37,7 +38,7 @@
     #newsGrid::before{content:"Тут показуються новини. Їх додають у розділі «Новини»."}
     #reviewsGrid::before{content:"Тут показуються відгуки. Їх додають у розділі «Відгуки»."}
     [data-ed-sel]{outline:3px solid #c8102e!important;outline-offset:3px}
-    img[data-ed-sel],.slide[data-ed-sel],.gallery-card[data-ed-sel],section[data-ed-sel],tr[data-ed-sel]{outline-offset:-3px}
+    img[data-ed-sel],.slide[data-ed-sel],.gallery-card[data-ed-sel],section[data-ed-sel],tr[data-ed-sel],td[data-ed-sel],th[data-ed-sel],.footer-inner[data-ed-sel]{outline-offset:-3px}
     [contenteditable]{outline-color:#18864b!important;cursor:text}
   `;
 
@@ -211,7 +212,7 @@
   }
 
   const NAMES = [
-    ['img', 'Фото'], ['h1,h2,h3,h4', 'Заголовок'], ['.faq-item', 'Запитання'], ['.gallery-card,.frame,.slide', 'Рамка з фото'],
+    ['img', 'Фото'], ['h1,h2,h3,h4', 'Заголовок'], ['h1 *,h2 *,h3 *,h4 *', 'Рядок заголовка'], ['.faq-item', 'Запитання'], ['.gallery-card,.frame,.slide', 'Рамка з фото'],
     ['.card,.course-card,.contact-item,.stat-item', 'Картка'], ['li', 'Пункт'], ['tr', 'Рядок таблиці'], ['td,th', 'Клітинка'],
     ['section', 'Розділ'], ['.btn', 'Кнопка'], ['a', 'Посилання'], ['p', 'Абзац'], ['blockquote', 'Цитата']
   ];
@@ -375,20 +376,31 @@
     ui.toast('Видалено', { label: 'Повернути', run: undo });
   }
 
+  // Що саме копіювати й переставляти: фото разом із рамкою, а напис разом із його рядком чи пунктом списку
+  function whole(node) {
+    if (isPhoto(node)) return node.closest('.gallery-card,.slide') || node;
+    for (let up = node.parentElement; INLINE.includes(node.tagName) && (INLINE.includes(up.tagName) || up.tagName === 'LI') &&
+         up.children.length === 1 && !hasText(up); up = node.parentElement) node = up;
+    return node;
+  }
+
+  const neighbour = step => whole(selected)[step < 0 ? 'previousElementSibling' : 'nextElementSibling'];
+
   function duplicate() {
     finishTyping();
-    const node = isPhoto(selected) ? selected.closest('.gallery-card,.slide') || selected : selected;
+    const node = whole(selected);
     if (node.matches(LIVE_PARTS) || node.querySelector(LIVE_PARTS)) {
       ui.toast('Цей блок не можна копіювати: форма, новини, галерея чи карта мають бути на сторінці в одному місці.');
       return;
     }
     remember();
     const copy = node.cloneNode(true);
+    const twin = node === selected ? copy : copy.querySelector('[data-ed-sel]');
     [copy, ...copy.querySelectorAll('*')].forEach(x => { x.removeAttribute('id'); x.removeAttribute('data-ed-sel'); });
     copy.classList.remove('on');
     if (!copy.classList.length) copy.removeAttribute('class');
     node.after(copy);
-    select(isPhoto(selected) ? copy.querySelector('img') || copy : copy);
+    select(twin);
     copy.scrollIntoView({ block: 'nearest' });
     saveSoon();
     ui.toast('Копію додано. Змініть у ній текст або фото.');
@@ -396,8 +408,8 @@
 
   function move(step) {
     finishTyping();
-    const node = isPhoto(selected) ? selected.closest('.gallery-card,.slide') || selected : selected;
-    const other = step < 0 ? node.previousElementSibling : node.nextElementSibling;
+    const node = whole(selected);
+    const other = neighbour(step);
     if (!other) return;
     remember();
     if (step < 0) other.before(node);
@@ -483,7 +495,11 @@
     if (isPhoto(selected)) acts.append(button('Замінити фото', 'photo', replacePhoto, 'main'));
     else if (hasText(selected)) acts.append(button('Змінити текст', 'edit', () => startTyping(), 'main'));
     if (selected.matches('a') || (selected.querySelectorAll('a').length === 1 && hasText(selected))) acts.append(button('Куди веде', 'link', editLink));
-    acts.append(button('Копія', 'copy', duplicate), button('Вище', 'up', () => move(-1)), button('Нижче', 'down', () => move(1)));
+    const up = button('Вище', 'up', () => move(-1));
+    const down = button('Нижче', 'down', () => move(1));
+    up.disabled = !neighbour(-1);
+    down.disabled = !neighbour(1);
+    acts.append(button('Копія', 'copy', duplicate), up, down);
     acts.append(button('Видалити', 'trash', remove, 'bad'));
   }
 
