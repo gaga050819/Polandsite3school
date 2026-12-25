@@ -125,6 +125,14 @@
     });
   }
 
+  // На широкому екрані кнопки меню немає, тож відкрите меню треба закрити самим
+  if (window.matchMedia) {
+    var wide = window.matchMedia('(min-width:1261px)');
+    var onWide = function () { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else if (wide.addListener) wide.addListener(onWide);
+  }
+
   if (overlay) {
     overlay.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
@@ -1006,21 +1014,6 @@
 
   function applyDynamicContent(data) {
     if (!data) return;
-    if (data.contacts) {
-      if (data.contacts.phone1) {
-        document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
-          el.href = 'tel:' + data.contacts.phone1;
-          el.textContent = data.contacts.phone1_display || data.contacts.phone1;
-        });
-      }
-      if (data.contacts.email) {
-        document.querySelectorAll('a[href^="mailto:"]').forEach(function(el) {
-          el.href = 'mailto:' + data.contacts.email;
-          el.textContent = data.contacts.email;
-        });
-      }
-    }
-
     if (data.announcement && data.announcement.enabled && data.announcement.text) {
       if (!document.getElementById('siteAnnouncement')) {
         var bar = document.createElement('div');
@@ -1035,36 +1028,6 @@
     }
 
     var path = window.location.pathname.toLowerCase();
-    var pageKey = '';
-    if (path.indexOf('pro-mene') !== -1) pageKey = 'pro_mene';
-    else if (path.indexOf('prajs-list') !== -1) pageKey = 'prajs_list';
-    else if (path.indexOf('fotogalereya') !== -1) pageKey = 'fotogalereya';
-    else if (path.indexOf('ekskursiji') !== -1) pageKey = 'ekskursiji';
-    else if (path.indexOf('uroczystosci') !== -1) pageKey = 'uroczystosci';
-    else if (path.indexOf('kontakti') !== -1) pageKey = 'kontakti';
-    else if (path.indexOf('novyny') !== -1) pageKey = 'novyny';
-    else if (path.indexOf('index') !== -1 || path.endsWith('/') || path.endsWith('\\') || path === '') pageKey = 'index';
-
-    if (pageKey && data.pages && data.pages[pageKey]) {
-      var filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
-      if (filename.indexOf('.html') === -1) filename = filename ? (filename + '.html') : 'index.html';
-      var hasSavedPage = false;
-      try {
-        hasSavedPage = !!localStorage.getItem('school_page_main_' + filename);
-        if (!hasSavedPage && localRaw) {
-          var pLocal = JSON.parse(localRaw);
-          if (pLocal && pLocal.page_html && pLocal.page_html[filename]) hasSavedPage = true;
-        }
-      } catch(e) {}
-      if (!hasSavedPage) {
-        var pData = data.pages[pageKey];
-        var heroH1 = document.querySelector('.page-hero h1, .hero h1');
-        var heroP = document.querySelector('.page-hero p, .hero p');
-        if (heroH1 && pData.hero_title) heroH1.textContent = pData.hero_title;
-        if (heroP && pData.hero_subtitle) heroP.textContent = pData.hero_subtitle;
-      }
-    }
-
     if (path.indexOf('fotogalereya') !== -1 && data.gallery) {
       var grid = document.querySelector('.gallery-grid');
       if (grid) {
