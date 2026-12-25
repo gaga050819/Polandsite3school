@@ -2,2171 +2,297 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://accounts.google.com https://apis.google.com; frame-src 'self' https://accounts.google.com https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <title>Панель керування :: Польська суботня школа ім. св. королеви Ядвіги</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=2">
 <link rel="shortcut icon" href="assets/icons/favicon.ico?v=2">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/admin.css?v=9">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<style>
-@keyframes cardEntrance{0%{opacity:0;transform:translateY(30px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes cardShake{0%,100%{transform:translateX(0)}15%,45%,75%{transform:translateX(-12px)}30%,60%,90%{transform:translateX(12px)}}
-@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes iconShake{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.15) rotate(-14deg)}40%{transform:scale(1.15) rotate(14deg)}60%{transform:scale(1.1) rotate(-8deg)}80%{transform:scale(1.05) rotate(6deg)}}
-@keyframes iconSuccess{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
-@keyframes alertBounce{0%{opacity:0;transform:translateY(-12px) scale(.95)}60%{transform:translateY(4px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes dashFade{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
-
-.admin-wrap{min-height:100svh;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow-x:hidden}
-.admin-wrap::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(circle at 50% 25%,rgba(200,16,46,.08) 0%,transparent 65%),radial-gradient(circle at 80% 80%,rgba(24,134,75,.05) 0%,transparent 55%);z-index:0}
-[data-theme="dark"] .admin-wrap::before{background:radial-gradient(circle at 50% 25%,rgba(200,16,46,.15) 0%,transparent 70%),radial-gradient(circle at 85% 85%,rgba(24,134,75,.08) 0%,transparent 60%)}
-
-.admin-main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:calc(var(--header) + 32px) clamp(16px,4vw,32px) 48px;position:relative;z-index:1}
-
-.admin-auth-card{max-width:480px;margin:36px auto;background:rgba(255,255,255,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(220,225,235,.8);border-radius:24px;padding:clamp(36px,5vw,48px) clamp(24px,5vw,40px);box-shadow:0 24px 60px rgba(16,24,40,.09),0 6px 18px rgba(16,24,40,.04);text-align:center;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .4s ease,box-shadow .4s ease;animation:cardEntrance .65s cubic-bezier(.16,1,.3,1) both}
-[data-theme="dark"] .admin-auth-card{background:rgba(24,27,37,.88);border-color:rgba(255,255,255,.09);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.admin-auth-card.shake{animation:cardShake .6s cubic-bezier(.36,.07,.19,.97) both;border-color:rgba(200,16,46,.6);box-shadow:0 0 35px rgba(200,16,46,.25)}
-.admin-auth-card.fade-out{opacity:0;transform:scale(.92) translateY(-20px);pointer-events:none}
-
-.admin-auth-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(135deg,rgba(200,16,46,.12),rgba(200,16,46,.04));color:var(--red);border:1px solid rgba(200,16,46,.2);display:grid;place-items:center;box-shadow:0 8px 24px rgba(200,16,46,.12);animation:iconFloat 4s ease-in-out infinite;transition:all .35s var(--ease)}
-.admin-auth-icon svg{width:36px;height:36px;transition:all .3s ease}
-.admin-auth-icon.error{animation:iconShake .65s cubic-bezier(.36,.07,.19,.97) both;background:linear-gradient(135deg,rgba(220,38,38,.25),rgba(220,38,38,.1));border-color:rgba(220,38,38,.6);color:#dc2626;box-shadow:0 0 30px rgba(220,38,38,.45)}
-.admin-auth-icon.success{animation:iconSuccess .55s cubic-bezier(.16,1,.3,1) both;background:linear-gradient(135deg,rgba(24,134,75,.25),rgba(24,134,75,.1));border-color:rgba(24,134,75,.6);color:#18864b;box-shadow:0 0 30px rgba(24,134,75,.45)}
-
-.admin-auth-card h1{font-family:'Lora',serif;font-size:1.65rem;font-weight:700;color:var(--ink);margin-bottom:10px}
-.admin-auth-card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:24px;line-height:1.55}
-
-.admin-alert{padding:14px 16px;border-radius:14px;font-size:.92rem;font-weight:600;margin-bottom:20px;display:none;text-align:left;line-height:1.5}
-.admin-alert.error{display:flex;align-items:flex-start;gap:12px;background:rgba(220,38,38,.1);color:#dc2626;border:1px solid rgba(220,38,38,.3);border-left:5px solid #dc2626;animation:alertBounce .45s cubic-bezier(.16,1,.3,1) both}
-.admin-alert.success{display:flex;align-items:flex-start;gap:12px;background:rgba(24,134,75,.1);color:#18864b;border:1px solid rgba(24,134,75,.3);border-left:5px solid #18864b;animation:alertBounce .45s cubic-bezier(.16,1,.3,1) both}
-.admin-alert svg{width:22px;height:22px;flex-shrink:0;margin-top:2px}
-
-.google-box{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px 0 8px;min-height:56px}
-
-.admin-dash{display:none}
-.admin-dash.active{display:block;animation:dashFade .65s cubic-bezier(.16,1,.3,1) both}
-
-.dash-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.dash-title{display:flex;align-items:center;gap:18px}
-.dash-avatar{width:62px;height:62px;border-radius:50%;border:3px solid var(--red);object-fit:cover;box-shadow:0 8px 24px rgba(200,16,46,.25)}
-.dash-title h2{font-family:'Lora',serif;font-size:clamp(1.45rem,3.2vw,2rem);font-weight:700;color:var(--ink);margin:0}
-.dash-title p{color:var(--ink-soft);font-size:.94rem;margin:5px 0 0}
-.dash-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:rgba(24,134,75,.14);color:#18864b;font-size:.84rem;font-weight:700;margin-top:8px}
-.dash-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#18864b;box-shadow:0 0 8px #18864b}
-
-.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:28px;border-bottom:1px solid var(--line)}
-.dash-tab-btn{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .25s var(--ease);display:inline-flex;align-items:center;gap:6px}
-.dash-tab-btn:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
-.dash-tab-btn.active{background:var(--red);color:#ffffff;border-color:var(--red);box-shadow:0 6px 18px rgba(200,16,46,.35)}
-
-.tab-pane{display:none}
-.tab-pane.active{display:block;animation:dashFade .45s cubic-bezier(.16,1,.3,1) both}
-
-.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-bottom:28px}
-.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.dash-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.dash-card-icon{width:50px;height:50px;border-radius:14px;background:rgba(200,16,46,.08);color:var(--red);display:grid;place-items:center;margin-bottom:16px}
-.dash-card-icon svg{width:24px;height:24px}
-.dash-card-val{font-family:'Lora',serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1}
-.dash-card-lbl{font-size:.9rem;color:var(--ink-soft);margin-top:6px;font-weight:600}
-
-.admin-panel-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,30px);box-shadow:var(--shadow);margin-bottom:24px}
-.admin-panel-card h3{font-family:'Lora',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:8px}
-.admin-panel-card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:20px}
-
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.admin-input-group{margin-bottom:16px}
-.admin-input-group label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
-.admin-input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:15px;color:var(--ink);background:var(--paper);outline:none;transition:border-color .25s,box-shadow .25s}
-.admin-input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.18);background:var(--surface)}
-[data-theme="dark"] .admin-input{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
-textarea.admin-input{min-height:95px;resize:vertical}
-
-.sheet-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
-[data-theme="dark"] .sheet-box{background:rgba(255,255,255,.02)}
-.sheet-url-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.sheet-link-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border-radius:14px;background:#18864b;color:#ffffff;font-weight:700;font-size:.96rem;transition:background .2s,transform .2s}
-.sheet-link-btn:hover{background:#136d3d;transform:translateY(-2px);color:#ffffff}
-.sheet-link-btn svg{width:20px;height:20px}
-
-.admin-photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:20px}
-.admin-photo-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.admin-photo-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5e7eb}
-.admin-photo-info{padding:10px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.admin-photo-name{font-size:.85rem;font-weight:600;color:var(--ink);word-break:break-all;line-height:1.3;margin-bottom:8px}
-.admin-photo-del{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.08);color:#dc2626;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s}
-.admin-photo-del:hover{background:#dc2626;color:#ffffff}
-
-.upload-dropzone{border:2px dashed var(--line);border-radius:16px;padding:32px 20px;text-align:center;background:var(--paper);cursor:pointer;transition:border-color .25s,background .25s}
-.upload-dropzone:hover{border-color:var(--red);background:rgba(200,16,46,.04)}
-.upload-dropzone svg{width:42px;height:42px;color:var(--red);margin-bottom:10px}
-
-.emails-list{list-style:none;display:grid;gap:10px;margin-bottom:20px}
-.email-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
-[data-theme="dark"] .email-row{background:rgba(255,255,255,.03)}
-.email-name{font-weight:600;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:10px;word-break:break-all}
-.email-del-btn{border:0;background:transparent;color:var(--red);cursor:pointer;padding:6px 12px;border-radius:8px;font-weight:600;font-size:.86rem;transition:background .2s}
-.email-del-btn:hover{background:rgba(200,16,46,.12)}
-.email-add-form{display:flex;gap:10px;flex-wrap:wrap}
-
-#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999}
-</style>
 </head>
-<body>
-<div class="progress" id="progress"></div>
-<canvas id="confettiCanvas"></canvas>
+<body class="adm">
 
-<div class="admin-wrap">
-  <header class="header static-page" id="header">
-    <a class="brand" href="index.html">
-      <img src="assets/icons/school-emblem.jpg" alt="Логотип школи">
-      <div class="brand-text">
-        <span class="brand-title">Польська Суботня Школа</span>
-        <span class="brand-sub">Панель керування</span>
-      </div>
-    </a>
-    <div style="display:flex;align-items:center;gap:10px">
-      <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <button type="button" class="btn sm ghost" id="logoutBtn" style="display:none;color:var(--ink);border-color:var(--line)">Вийти</button>
-    </div>
-  </header>
+<svg hidden>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 7"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M18 5l2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-7.4L3 8.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+</svg>
 
-  <main class="admin-main">
-    <div class="admin-auth-card" id="authCard">
-      <div class="admin-auth-icon" id="authIcon">
-        <svg id="lockIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
-      <h1 id="authTitle">Вхід до адмін-панелі</h1>
-      <p id="authDesc">Безпечна авторизація через Google. Вхід дозволено виключно для зареєстрованих поштових адрес адміністраторів школи.</p>
-      
-      <div class="admin-alert" id="authAlert"></div>
+<header class="adm-top">
+  <a class="brand" href="#home">
+    <img src="assets/icons/school-emblem.jpg" alt="">
+    <span class="adm-brand"><b>Польська Суботня Школа</b><small>Панель керування</small></span>
+  </a>
+  <a class="adm-icon" href="index.html" target="_blank" title="Відкрити сайт" aria-label="Відкрити сайт"><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+  <button class="adm-icon" id="theme" type="button" title="Світла чи темна тема" aria-label="Світла чи темна тема"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</header>
 
-      <div class="google-box" id="googleBox">
-        <div id="googleBtnContainer"></div>
-      </div>
-    </div>
+<main class="login" id="login" hidden>
+  <div class="box">
+    <div class="login-icon"><svg aria-hidden="true"><use href="#i-key"/></svg></div>
+    <h1>Вхід до панелі керування</h1>
+    <p>Для працівників школи.</p>
+    <div class="say bad" id="loginError" role="alert" hidden></div>
+    <div id="googleBtn" class="google"></div>
+    <p class="small" id="googleWait">Завантажую вхід через Google…</p>
+    <details id="loginKey">
+      <summary>Увійти з ключем GitHub</summary>
+      <div data-key-form></div>
+    </details>
+  </div>
+</main>
 
-    <div class="admin-dash" id="adminDash">
-      <div class="dash-head">
-        <div class="dash-title">
-          <img class="dash-avatar" id="currentAvatar" src="assets/icons/school-emblem.jpg" alt="Avatar">
-          <div>
-            <h2 id="currentName">Вітаємо в панелі керування!</h2>
-            <p>Вхід виконано: <strong id="currentEmail" style="color:var(--red)"></strong></p>
-            <span class="dash-badge" id="currentBadge" style="display:inline-flex;align-items:center;gap:5px">Підтверджено Google <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          </div>
+<div class="panel" id="panel" hidden>
+  <nav class="menu" aria-label="Розділи панелі">
+    <a href="#news"><svg aria-hidden="true"><use href="#i-news"/></svg><span><b>Новини</b><small data-info="news"></small></span></a>
+    <a href="#gallery"><svg aria-hidden="true"><use href="#i-photo"/></svg><span><b>Фотогалерея</b><small data-info="gallery">Додати чи прибрати фото</small></span></a>
+    <a href="#note"><svg aria-hidden="true"><use href="#i-note"/></svg><span><b>Оголошення</b><small data-info="note"></small></span></a>
+    <a href="#reviews"><svg aria-hidden="true"><use href="#i-review"/></svg><span><b>Відгуки</b><small data-info="reviews"></small></span></a>
+    <a href="#pages"><svg aria-hidden="true"><use href="#i-pages"/></svg><span><b>Сторінки</b><small>Тексти й фото на сайті</small></span></a>
+    <a href="#contacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>Контакти</b><small>Телефони та пошта</small></span></a>
+    <a href="#requests"><svg aria-hidden="true"><use href="#i-inbox"/></svg><span><b>Заявки</b><small>Google Таблиця</small></span></a>
+    <a href="#settings"><svg aria-hidden="true"><use href="#i-key"/></svg><span><b>Налаштування</b><small data-info="key"></small></span></a>
+  </nav>
+
+  <main class="work">
+    <section data-view="home">
+      <h1 id="hello">Вітаємо!</h1>
+      <div class="box" id="legacy" hidden>
+        <h2>Знайдено дані зі старої панелі</h2>
+        <p id="legacyText"></p>
+        <div class="row">
+          <button class="btn sm" type="button" id="legacyAdd">Додати в чернетки</button>
+          <button class="btn sm ghost" type="button" id="legacySkip">Не потрібно</button>
         </div>
-        <div class="links-row">
-          <a href="index.html" class="btn sm ghost" style="color:var(--ink);border-color:var(--line)">На сайт</a>
-        </div>
-      </div>
-
-      <div class="dash-tabs">
-        <button type="button" class="dash-tab-btn active" data-tab="tab-live-editor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>Живий редактор сайту</button>
-        <button type="button" class="dash-tab-btn" data-tab="tab-overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Заявки та стан</button>
-        <button type="button" class="dash-tab-btn" data-tab="tab-news"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>Новини</button>
-        <button type="button" class="dash-tab-btn" data-tab="tab-reviews"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Відгуки <span id="adminPendingBadge" style="display:none;background:#f59e0b;color:#fff;padding:2px 7px;border-radius:10px;font-size:.72rem;font-weight:700;margin-left:4px">0</span></button>
-        <button type="button" class="dash-tab-btn" data-tab="tab-admins"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Адміністратори</button>
-      </div>
-
-      <div class="tab-pane active" id="tab-live-editor">
-        <div class="admin-panel-card" style="padding:16px 22px;margin-bottom:18px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <label for="livePageSelect" style="font-size:.88rem;font-weight:700;color:var(--ink)">Сторінка:</label>
-              <select id="livePageSelect" class="admin-input" style="width:auto;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer">
-                <option value="index.html">Головна (index.html)</option>
-                <option value="pro-mene.html">Про нас (pro-mene.html)</option>
-                <option value="rozklad-navchannya.html">Розклад занять (rozklad-navchannya.html)</option>
-                <option value="rozklad-dzvinkiv.html">Розклад дзвінків (rozklad-dzvinkiv.html)</option>
-                <option value="prajs-list.html">Курси (prajs-list.html)</option>
-                <option value="fotogalereya.html">Фотогалерея (fotogalereya.html)</option>
-                <option value="ekskursiji-wycieczki.html">Екскурсії (ekskursiji-wycieczki.html)</option>
-                <option value="uroczystosci.html">Свята (uroczystosci.html)</option>
-                <option value="novyny.html">Новини (novyny.html)</option>
-                <option value="kontakti.html">Контакти (kontakti.html)</option>
-              </select>
-              
-              <div style="display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)">
-                <button type="button" id="vpDesktop" class="btn sm" style="border-radius:0;padding:8px 14px;background:var(--red);color:#ffffff" title="Комп'ютер"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>ПК</button>
-                <button type="button" id="vpTablet" class="btn sm ghost" style="border-radius:0;padding:8px 14px;border:0;color:var(--ink)" title="Планшет (768px)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Планшет</button>
-                <button type="button" id="vpMobile" class="btn sm ghost" style="border-radius:0;padding:8px 14px;border:0;color:var(--ink)" title="Телефон (390px)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Мобільний</button>
-              </div>
-            </div>
-
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <button type="button" id="toggleEditModeBtn" class="btn sm" style="background:#18864b;display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Режим редагування: УВІМКНЕНО</button>
-              <button type="button" id="saveLiveChangesBtn" class="btn sm" style="box-shadow:0 4px 14px rgba(200,16,46,.35);display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13"/><polyline points="7 3 7 8 15 8"/></svg>Зберегти зміни наживо</button>
-              <button type="button" id="addBlockBtn" class="btn sm ghost" style="color:var(--ink);border-color:var(--line);display:inline-flex;align-items:center;gap:6px" title="Додати новий блок, заголовок або фото"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Додати блок</button>
-              <button type="button" id="deleteActiveElementBtn" class="btn sm ghost" style="color:var(--red);border-color:var(--line);display:inline-flex;align-items:center;gap:6px" title="Видалити вибраний елемент чи блок"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>Видалити вибране</button>
-              <button type="button" id="resetLivePageBtn" class="btn sm ghost" style="color:var(--red);border-color:var(--line);display:inline-flex;align-items:center;gap:6px" title="Скинути до оригіналу"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>Скинути сторінку</button>
-              <button type="button" id="reloadLiveFrameBtn" class="btn sm ghost" style="color:var(--ink);border-color:var(--line);display:inline-flex;align-items:center;gap:6px;padding:8px 10px" title="Оновити сторінку"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg></button>
-            </div>
-          </div>
-          <div style="font-size:.84rem;color:var(--ink-soft);margin-top:12px;line-height:1.45;display:flex;align-items:center;gap:8px">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:#f59e0b"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span><strong>Як редагувати:</strong> клікайте на будь-який текст, заголовок чи блок на сайті нижче. Щоб замінити або видалити фотографію, двічі клікніть на неї. Використовуйте кнопки <strong>«+ Додати блок»</strong> або <strong>«Видалити вибране»</strong>. Наприкінці натисніть <strong>«Зберегти зміни наживо»</strong>.</span>
-          </div>
-          <div id="liveEditorAlert" class="admin-alert" style="margin-top:12px"></div>
-        </div>
-
-        <div id="liveFrameContainer" style="width:100%;transition:max-width .3s ease;margin:0 auto;background:#1e293b;padding:12px;border-radius:20px;box-shadow:var(--shadow-lg)">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-left:6px">
-            <span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>
-            <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></span>
-            <span style="width:10px;height:10px;border-radius:50%;background:#10b981"></span>
-            <span id="liveFrameUrlBadge" style="margin-left:10px;font-size:.76rem;color:#94a3b8;font-family:monospace">index.html (Живий попередній перегляд)</span>
-          </div>
-          <iframe id="liveSiteFrame" src="index.html" style="width:100%;height:820px;border:none;border-radius:12px;background:#ffffff;display:block"></iframe>
+        <div id="legacyPages" hidden>
+          <p class="small">У старій панелі ви також змінювали тексти сторінок. Ці зміни бачив лише цей браузер. Відкрийте старий текст і перенесіть потрібне в розділі «Сторінки»:</p>
+          <div class="row" id="legacyList"></div>
         </div>
       </div>
+      <div class="box" id="needKey" hidden>
+        <h2>Підключіть ключ</h2>
+        <p>Без нього зміни лишаться чернеткою на цьому пристрої й не потраплять на сайт. Це потрібно зробити один раз.</p>
+        <a class="btn sm" href="#settings">Підключити ключ</a>
+      </div>
+      <div class="box how">
+        <h2>Як це працює</h2>
+        <ol>
+          <li>Виберіть розділ і зробіть зміни. Вони зберігаються як чернетка, на сайті їх ще не видно.</li>
+          <li>Натисніть червону кнопку «Опублікувати» внизу екрана.</li>
+          <li>За одну-дві хвилини зміни побачать усі відвідувачі.</li>
+        </ol>
+      </div>
+    </section>
 
-      <div class="tab-pane" id="tab-overview">
-        <div class="dash-grid">
-          <div class="dash-card">
-            <div class="dash-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <section data-view="news" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Новини</h1><a class="btn sm" href="#news/new"><svg aria-hidden="true"><use href="#i-plus"/></svg>Додати новину</a></div>
+      <div class="items" id="newsList"></div>
+    </section>
+
+    <section data-view="news-form" hidden>
+      <div class="head"><a class="back" data-up href="#news"><svg aria-hidden="true"><use href="#i-back"/></svg>Новини</a><h1 id="newsFormTitle"></h1></div>
+      <form class="box" id="newsForm">
+        <label class="field"><span>Заголовок</span><input name="title" required maxlength="160" autocomplete="off" placeholder="День святого Миколая у школі"></label>
+        <div class="two">
+          <label class="field"><span>Дата</span><input name="date" type="date" required></label>
+          <label class="field"><span>Рубрика</span><select name="category"><option value="Подія">Шкільна подія</option><option value="Свято">Свято</option><option value="Екскурсія">Екскурсія</option><option value="Успіхи">Успіхи учнів</option><option value="Оголошення">Оголошення</option></select></label>
+        </div>
+        <div class="field"><span>Фото</span>
+          <div class="photo-pick">
+            <img id="newsPhoto" alt="" hidden>
+            <div class="row">
+              <button class="btn sm ghost" type="button" id="newsPhotoPick"><svg aria-hidden="true"><use href="#i-photo"/></svg><span>Вибрати фото</span></button>
+              <button class="btn sm ghost" type="button" id="newsPhotoDrop" hidden>Без фото</button>
             </div>
-            <div class="dash-card-val">10</div>
-            <div class="dash-card-lbl">Активних сторінок сайту</div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            </div>
-            <div class="dash-card-val" id="totalPhotosCount">102</div>
-            <div class="dash-card-lbl">Світлин у фотогалереї</div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-icon" style="color:#18864b;background:rgba(24,134,75,.12)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <div class="dash-card-val" style="color:#18864b">Онлайн</div>
-            <div class="dash-card-lbl">Хостинг GitHub Pages</div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-icon" style="color:var(--blue);background:rgba(14,165,233,.12)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div class="dash-card-val">UA / PL</div>
-            <div class="dash-card-lbl">Двомовний перекладач</div>
           </div>
         </div>
-
-        <div class="admin-panel-card">
-          <h3>Заявки на навчання (Google Таблиця)</h3>
-          <p>Всі заявки від учнів та батьків передаються через Google Apps Script у вашу персональну Google Таблицю.</p>
-          
-          <div class="sheet-box">
-            <label for="customSheetUrl" style="display:block;font-size:.88rem;font-weight:700;margin-bottom:8px">Пряме посилання на вашу Google Таблицю:</label>
-            <div class="sheet-url-row">
-              <input type="url" id="customSheetUrl" class="admin-input" placeholder="https://docs.google.com/spreadsheets/d/ВАШ_ID/edit" style="flex:1 1 320px">
-              <button type="button" class="btn sm" id="saveSheetUrlBtn">Зберегти посилання</button>
-            </div>
-            <div id="sheetUrlAlert" class="admin-alert" style="margin-top:10px"></div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <a href="#" target="_blank" rel="noopener noreferrer" class="sheet-link-btn" id="openSheetBtn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                Відкрити Google Таблицю
-              </a>
-              <a href="https://docs.google.com/spreadsheets/u/0/" target="_blank" rel="noopener noreferrer" class="btn sm ghost" style="color:var(--ink);border-color:var(--line)">
-                Знайти на Google Диску
-              </a>
-              <button type="button" class="btn sm" id="testFormBtn">Надіслати тестову заявку</button>
-            </div>
-            <div class="admin-alert" id="testAlert" style="margin-top:14px"></div>
-          </div>
+        <label class="field"><span>Текст</span><textarea name="text" rows="9" required placeholder="Розкажіть, що відбулося. Щоб почати новий абзац, натисніть Enter."></textarea></label>
+        <div class="row">
+          <button class="btn" type="submit">Зберегти</button>
+          <a class="btn ghost" data-up data-drop href="#news">Скасувати</a>
         </div>
+      </form>
+    </section>
 
-        <div class="admin-panel-card">
-          <h3>Термінове оголошення на сайті</h3>
-          <p>Увімкніть оголошення, якщо потрібно повідомити учнів та батьків про перенесення уроків, канікули, набір у нові групи або святкові заходи.</p>
+    <section data-view="gallery" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Фотогалерея</h1><button class="btn sm" type="button" id="galleryAdd"><svg aria-hidden="true"><use href="#i-plus"/></svg>Додати фото</button></div>
+      <p class="lead" id="galleryInfo"></p>
+      <div class="thumbs" id="galleryGrid"></div>
+    </section>
 
-          <div class="admin-input-group" style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-            <input type="checkbox" id="announcementEnabled" style="width:20px;height:20px;accent-color:var(--red);cursor:pointer">
-            <label for="announcementEnabled" style="margin:0;cursor:pointer;font-size:1rem">Показувати червону плашку оголошення вгорі сайту</label>
-          </div>
+    <section data-view="note" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Оголошення</h1></div>
+      <form class="box" id="noteForm">
+        <p>Червона смуга вгорі кожної сторінки. Підходить для термінового: перенесені уроки, канікули, набір у групи.</p>
+        <label class="switch"><input type="checkbox" name="enabled"><i aria-hidden="true"></i><span>Показувати на сайті</span></label>
+        <label class="field"><span>Текст</span><textarea name="text" rows="3" maxlength="240"></textarea></label>
+        <div class="field"><span>Вигляд на сайті</span><div class="note-view" id="noteView"></div></div>
+        <button class="btn" type="submit">Зберегти</button>
+      </form>
+    </section>
 
-          <div class="admin-input-group">
-            <label for="announcementText">Текст оголошення:</label>
-            <textarea id="announcementText" class="admin-input" placeholder="Наприклад: Увага! Розпочато набір у суботні групи для початківців. Запис за телефоном: 096 9539 065."></textarea>
-          </div>
+    <section data-view="reviews" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Відгуки</h1><a class="btn sm" href="#reviews/new"><svg aria-hidden="true"><use href="#i-plus"/></svg>Додати відгук</a></div>
+      <p class="lead">Відгуки, які люди пишуть на сайті, приходять у вашу Google Таблицю. Щоб відгук побачили всі, додайте його сюди.</p>
+      <div class="items" id="reviewsList"></div>
+    </section>
 
-          <button type="button" class="btn" id="saveAnnouncementBtn">Зберегти оголошення</button>
-          <div id="announcementAlert" class="admin-alert" style="margin-top:16px"></div>
+    <section data-view="reviews-form" hidden>
+      <div class="head"><a class="back" data-up href="#reviews"><svg aria-hidden="true"><use href="#i-back"/></svg>Відгуки</a><h1 id="reviewsFormTitle"></h1></div>
+      <form class="box" id="reviewsForm">
+        <label class="field"><span>Ім'я та прізвище</span><input name="name" required maxlength="80" autocomplete="off"></label>
+        <div class="two">
+          <label class="field"><span>Хто пише</span><select name="badge"><option value="parents">Батьки учня / учениці</option><option value="karta">Отримав(ла) Карту Поляка</option><option value="vnz">Вступ до ВНЗ Польщі</option><option value="adults">Курси для дорослих</option><option value="school">Учень суботньої школи</option></select></label>
+          <label class="field"><span>Оцінка</span><select name="rating"><option value="5">5 зірок</option><option value="4">4 зірки</option><option value="3">3 зірки</option><option value="2">2 зірки</option><option value="1">1 зірка</option></select></label>
         </div>
+        <label class="field"><span>Дата</span><input name="date" type="date" required></label>
+        <label class="field"><span>Текст відгуку</span><textarea name="text" rows="6" required></textarea></label>
+        <div class="row">
+          <button class="btn" type="submit">Зберегти</button>
+          <a class="btn ghost" data-up data-drop href="#reviews">Скасувати</a>
+        </div>
+      </form>
+    </section>
 
-        <div class="admin-panel-card">
-          <h3>Поточні контакти школи</h3>
-          <ul style="list-style:none;display:grid;gap:10px;color:var(--ink-soft);font-size:.94rem">
-            <li><strong>Адреси:</strong> м. Дрогобич, вул. Завалля 12 та вул. Трускавецька 9</li>
-            <li><strong>Телефони:</strong> 096 9539 065, +38 093 498 5678</li>
-            <li><strong>Email:</strong> polska.school@gmail.com</li>
-            <li><strong>Керівництво:</strong> Хлопек Адам Броніславович (Директор), Качмар Ірина Іванівна (Віце-директор)</li>
-          </ul>
+    <section data-view="pages" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Сторінки</h1></div>
+      <p class="lead">Виберіть сторінку, торкніться тексту або фото й змініть його просто на місці.</p>
+      <div class="items" id="pagesList"></div>
+    </section>
+
+    <section data-view="contacts" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Контакти</h1></div>
+      <form class="box" id="contactsForm">
+        <p>Номери й пошта зміняться одразу на всіх сторінках: у меню, внизу сайту, на сторінці «Контакти» та в оголошенні.</p>
+        <label class="field"><span>Основний телефон</span><input name="phone1" type="tel" required inputmode="tel" autocomplete="off"></label>
+        <label class="field"><span>Другий телефон</span><input name="phone2" type="tel" required inputmode="tel" autocomplete="off"></label>
+        <label class="field"><span>Електронна пошта</span><input name="email" type="email" required autocomplete="off"></label>
+        <button class="btn" type="submit">Зберегти</button>
+      </form>
+    </section>
+
+    <section data-view="requests" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Заявки</h1></div>
+      <form class="box" id="sheetForm">
+        <h2>Google Таблиця</h2>
+        <p>Повідомлення з форми «Напишіть нам» і відгуки відвідувачів приходять у вашу Google Таблицю.</p>
+        <label class="field"><span>Посилання на таблицю</span><input name="url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+        <p class="small">Посилання пам'ятає лише цей пристрій, на сайт воно не потрапляє.</p>
+        <div class="row">
+          <button class="btn sm ghost" type="submit">Запам'ятати</button>
+          <a class="btn sm" id="sheetOpen" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/u/0/">Відкрити таблицю</a>
+        </div>
+      </form>
+      <div class="box">
+        <h2>Перевірити форму</h2>
+        <p>Надішліть повідомлення зі сторінки «Контакти», як це робить відвідувач. За хвилину воно має з'явитися в таблиці.</p>
+        <a class="btn sm ghost" target="_blank" href="kontakti.html">Відкрити «Контакти»</a>
+      </div>
+    </section>
+
+    <section data-view="settings" hidden>
+      <div class="head"><a class="back" data-up href="#home"><svg aria-hidden="true"><use href="#i-back"/></svg>Меню</a><h1>Налаштування</h1></div>
+      <div class="box">
+        <h2>Ключ для публікації</h2>
+        <div id="keyOn" hidden>
+          <div class="say good">Ключ підключено, можна публікувати.</div>
+          <p id="keySince"></p>
+          <button class="btn sm ghost" type="button" id="keyForget">Забути ключ на цьому пристрої</button>
+        </div>
+        <div id="keyOff" hidden>
+          <p>Сайт лежить на GitHub, і змінити його можна лише з ключем. Його створюють один раз, це займе кілька хвилин.</p>
+          <div data-key-form></div>
         </div>
       </div>
-
-      <div class="tab-pane" id="tab-admins">
-        <div class="admin-panel-card">
-          <h3>Дозволені Google-акаунти адміністрації</h3>
-          <p>Лише вказані підтверджені Google-пошти мають доступ до цієї панелі. Ви можете додавати або видаляти адреси вчителів і керівників.</p>
-          
-          <ul class="emails-list" id="emailsList"></ul>
-
-          <form class="email-add-form" id="addEmailForm">
-            <input type="email" id="newEmailInput" class="admin-input" style="flex:1 1 250px" placeholder="Введіть новий Google-email..." required>
-            <button type="submit" class="btn">+ Додати email</button>
-          </form>
-          <div id="emailAlert" class="admin-alert" style="margin-top:16px"></div>
-        </div>
+      <div class="box" id="lastBox" hidden>
+        <h2>Остання зміна на сайті</h2>
+        <p id="lastText"></p>
+        <button class="btn sm ghost" type="button" id="lastUndo" hidden>Скасувати цю публікацію</button>
       </div>
-
-
-
-      <div class="tab-pane" id="tab-news">
-        <div class="admin-panel-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px">
-            <div>
-              <h3 style="margin:0 0 6px 0;display:flex;align-items:center;gap:8px">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                Додати нову подію чи новину
-              </h3>
-              <p style="margin:0;color:var(--ink-soft);font-size:.9rem">Опублікована новина з'явиться на головній сторінці сайту та в розділі «Новини».</p>
-            </div>
-          </div>
-
-          <form id="adminAddNewsForm">
-            <div class="form-grid">
-              <div class="admin-input-group">
-                <label for="newsTitleInput">Заголовок новини / події *</label>
-                <input type="text" id="newsTitleInput" class="admin-input" placeholder="Наприклад: Святкування Дня Святого Миколая у школі" required>
-              </div>
-              <div class="admin-input-group">
-                <label for="newsCategorySelect">Категорія / Тег *</label>
-                <select id="newsCategorySelect" class="admin-input" style="cursor:pointer">
-                  <option value="Свято">Свято (Uroczystość)</option>
-                  <option value="Екскурсія">Екскурсія (Wycieczka)</option>
-                  <option value="Успіхи">Успіхи учнів (Sukcesy)</option>
-                  <option value="Оголошення">Оголошення (Ogłoszenie)</option>
-                  <option value="Подія">Шкільна подія (Wydarzenie)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-grid" style="margin-top:14px">
-              <div class="admin-input-group">
-                <label for="newsDateInput">Дата публікації *</label>
-                <input type="text" id="newsDateInput" class="admin-input" placeholder="Наприклад: 14 листопада 2026" required>
-              </div>
-              <div class="admin-input-group">
-                <label for="newsPhotoUrlInput">Пряме посилання на фото (URL):</label>
-                <input type="url" id="newsPhotoUrlInput" class="admin-input" placeholder="https://... або assets/img/...">
-              </div>
-            </div>
-
-            <div class="admin-input-group" style="margin-top:14px">
-              <label>Світлина новини (з комп'ютера чи телефона):</label>
-              <div class="upload-dropzone" id="newsPhotoDropzone" style="padding:22px;border:2px dashed var(--line);border-radius:12px;text-align:center;cursor:pointer;background:var(--paper)">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:0 auto 6px;color:var(--red)"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <div style="font-weight:700;font-size:.95rem;color:var(--ink)">Натисніть для вибору фотографії з пристрою</div>
-                <div style="font-size:.8rem;color:var(--ink-soft)">JPG, PNG, WEBP (фото зберігається в пам'яті сайту)</div>
-                <input type="file" id="newsPhotoFileInput" accept="image/*" style="display:none">
-              </div>
-            </div>
-
-            <div id="newsPhotoPreviewBox" style="display:none;margin-top:14px;text-align:center">
-              <img id="newsPhotoPreviewImg" src="" alt="Попередній перегляд" style="max-height:200px;border-radius:12px;box-shadow:var(--shadow)">
-            </div>
-
-            <div class="admin-input-group" style="margin-top:14px">
-              <label for="newsTextInput">Повний текст новини *</label>
-              <textarea id="newsTextInput" class="admin-input" placeholder="Опишіть, як проходив захід, які емоції отримали діти, що цікавого відбулося..." style="min-height:130px" required></textarea>
-            </div>
-
-            <div style="display:flex;align-items:center;gap:12px;margin-top:18px">
-              <button type="submit" class="btn" id="submitNewsBtn" style="display:inline-flex;align-items:center;gap:7px">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                + Опублікувати новину на сайті
-              </button>
-              <button type="button" class="btn sm ghost" id="cancelNewsEditBtn" style="display:none;color:var(--ink);border-color:var(--line)">Скасувати редагування</button>
-            </div>
-
-            <div id="newsAlert" class="admin-alert" style="margin-top:16px"></div>
-          </form>
-        </div>
-
-        <div class="admin-panel-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap">
-            <h3 style="margin:0">Опубліковані новини та заходи</h3>
-            <span id="adminNewsCount" style="font-size:.85rem;color:var(--ink-soft);font-weight:700">0 новин</span>
-          </div>
-          <div id="adminNewsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px"></div>
-        </div>
+      <div class="box">
+        <h2>Хто має доступ</h2>
+        <p>Вхід через Google лише відкриває панель. Опублікувати зміни може тільки людина з ключем.</p>
+        <p>Щоб дати доступ ще комусь, створіть для цієї людини окремий ключ і передайте його особисто. Вона увійде через «Увійти з ключем GitHub». Забрати доступ можна будь-коли: видаліть її ключ у <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">списку ключів GitHub</a>.</p>
+        <button class="btn sm ghost" type="button" id="logout">Вийти з панелі</button>
       </div>
-
-      <div class="tab-pane" id="tab-reviews">
-        <div class="admin-panel-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px">
-            <div>
-              <h3 style="margin:0 0 6px 0;display:flex;align-items:center;gap:8px">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Модерація відгуків учнів та батьків
-              </h3>
-              <p style="margin:0;color:var(--ink-soft);font-size:.9rem">Тільки схвалені вами відгуки відображаються на головній сторінці сайту.</p>
-            </div>
-            <button type="button" class="btn sm" id="adminAddManualReviewBtn" style="display:inline-flex;align-items:center;gap:6px">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Додати відгук вручну
-            </button>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px">
-            <div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center">
-              <div style="font-size:1.6rem;font-weight:800;color:var(--ink)" id="statTotalReviews">0</div>
-              <div style="font-size:.82rem;color:var(--ink-soft);font-weight:600">Всього у базі</div>
-            </div>
-            <div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center">
-              <div style="font-size:1.6rem;font-weight:800;color:#f59e0b" id="statPendingReviews">0</div>
-              <div style="font-size:.82rem;color:var(--ink-soft);font-weight:600">Очікують схвалення</div>
-            </div>
-            <div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center">
-              <div style="font-size:1.6rem;font-weight:800;color:#16a34a" id="statApprovedReviews">0</div>
-              <div style="font-size:.82rem;color:var(--ink-soft);font-weight:600">Опубліковано на сайті</div>
-            </div>
-          </div>
-
-          <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:14px"></div>
-        </div>
-      </div>
-
-    </div>
+    </section>
   </main>
 </div>
 
-<div id="adminManualReviewModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:16px">
-  <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;max-width:520px;width:100%;box-shadow:var(--shadow-lg);padding:26px;position:relative">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
-      <h3 style="margin:0;font-size:1.15rem;font-weight:700;color:var(--ink)">Додати відгук вручну</h3>
-      <button type="button" id="closeManualReviewModal" style="border:0;background:transparent;cursor:pointer;font-size:1.4rem;color:var(--ink-soft)">&times;</button>
-    </div>
-    <form id="manualReviewForm">
-      <div class="admin-input-group">
-        <label>Ім'я та прізвище *</label>
-        <input type="text" id="manualReviewName" class="admin-input" required placeholder="Наприклад: Олена Ковальчук">
-      </div>
-      <div class="admin-input-group">
-        <label>Категорія / Досягнення *</label>
-        <select id="manualReviewBadge" class="admin-input">
-          <option value="karta">Отримав(ла) Карту Поляка</option>
-          <option value="vnz">Вступ до ВНЗ Польщі</option>
-          <option value="parents">Батьки учня / учениці</option>
-          <option value="adults">Курси для дорослих</option>
-          <option value="school">Учень суботньої школи</option>
-        </select>
-      </div>
-      <div class="admin-input-group">
-        <label>Оцінка</label>
-        <select id="manualReviewRating" class="admin-input">
-          <option value="5">5 зірок (★★★★★)</option>
-          <option value="4">4 зірки (★★★★)</option>
-          <option value="3">3 зірки (★★★)</option>
-        </select>
-      </div>
-      <div class="admin-input-group">
-        <label>Текст відгуку *</label>
-        <textarea id="manualReviewText" class="admin-input" style="min-height:90px" required placeholder="Введіть текст відгуку..."></textarea>
-      </div>
-      <div style="margin-bottom:18px">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;font-weight:600">
-          <input type="checkbox" id="manualReviewPublishDirect" checked>
-          Опублікувати на сайті відразу (без очікування)
-        </label>
-      </div>
-      <button type="submit" class="btn" style="width:100%;justify-content:center">Зберегти відгук</button>
-    </form>
+<div class="bar" id="bar" hidden>
+  <button class="bar-list" type="button" id="barList"></button>
+  <button class="btn sm" type="button" id="barPublish">Опублікувати</button>
+</div>
+
+<div class="ed" id="editor" hidden>
+  <div class="ed-top">
+    <button class="ed-close" type="button" id="edClose"><svg aria-hidden="true"><use href="#i-back"/></svg>Сторінки</button>
+    <strong id="edTitle"></strong>
+    <div class="ed-size" role="group" aria-label="Ширина екрана"><button type="button" data-size="" aria-pressed="true">Комп'ютер</button><button type="button" data-size="390px" aria-pressed="false">Телефон</button></div>
+    <button class="ed-undo" type="button" id="edUndo" aria-label="Скасувати останню зміну" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Скасувати</span></button>
+  </div>
+  <div class="ed-stage"><iframe id="edFrame" title="Сторінка сайту, яку ви змінюєте"></iframe><div class="ed-loading" id="edLoading">Відкриваю сторінку…</div></div>
+  <div class="ed-bar">
+    <p id="edHint">Торкніться тексту або фото, щоб змінити. Чернетка зберігається сама.</p>
+    <div class="ed-chips" id="edChips"></div>
+    <div class="ed-acts" id="edActs"></div>
   </div>
 </div>
 
-<div id="livePhotoModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:16px">
-  <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;max-width:480px;width:100%;box-shadow:var(--shadow-lg);padding:24px;position:relative">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h3 style="margin:0;font-size:1.15rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Редагування світлини</h3>
-      <button type="button" id="closePhotoModalBtn" style="background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink-soft)">&times;</button>
-    </div>
-    
-    <div style="text-align:center;margin-bottom:16px;background:var(--paper-soft);padding:10px;border-radius:12px;border:1px dashed var(--line)">
-      <img id="livePhotoModalPreview" src="" alt="Попередній перегляд" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:8px;display:inline-block">
-    </div>
-
-    <div style="margin-bottom:14px">
-      <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Завантажити нове фото з комп'ютера:</label>
-      <input type="file" id="livePhotoFileInput" accept="image/*" class="admin-input" style="padding:6px 10px;font-size:.84rem">
-    </div>
-
-    <div style="margin-bottom:18px">
-      <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink);display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Або вкажіть посилання на фото (URL):</label>
-      <input type="url" id="livePhotoUrlInput" class="admin-input" placeholder="https://example.com/photo.jpg">
-    </div>
-
-    <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
-      <button type="button" id="deleteTargetPhotoBtn" class="btn sm ghost" style="color:var(--red);border-color:var(--line);display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>Видалити фото</button>
-      <div style="display:flex;gap:8px">
-        <button type="button" id="cancelPhotoModalBtn" class="btn sm ghost" style="color:var(--ink)">Скасувати</button>
-        <button type="button" id="applyPhotoModalBtn" class="btn sm">Застосувати</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="liveAddBlockModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:16px">
-  <div style="background:var(--paper);border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);padding:24px;position:relative">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <h3 style="margin:0;font-size:1.15rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Додати новий елемент</h3>
-      <button type="button" id="closeAddBlockModalBtn" style="background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink-soft)">&times;</button>
-    </div>
-    <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:16px">Оберіть тип нового елемента (він буде доданий після вибраного блоку або в кінці сторінки):</p>
-    
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" id="addHeadingBtn" class="btn sm ghost" style="justify-content:flex-start;padding:12px 16px;border-color:var(--line);color:var(--ink);display:flex;align-items:center;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/></svg>Новий заголовок (H2)</button>
-      <button type="button" id="addParagraphBtn" class="btn sm ghost" style="justify-content:flex-start;padding:12px 16px;border-color:var(--line);color:var(--ink);display:flex;align-items:center;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>Новий абзац тексту (P)</button>
-      <button type="button" id="addPhotoCardBtn" class="btn sm ghost" style="justify-content:flex-start;padding:12px 16px;border-color:var(--line);color:var(--ink);display:flex;align-items:center;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Нову картку з фото та підписом</button>
-      <button type="button" id="addListItemBtn" class="btn sm ghost" style="justify-content:flex-start;padding:12px 16px;border-color:var(--line);color:var(--ink);display:flex;align-items:center;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Новий пункт списку (LI)</button>
-    </div>
-
-    <div style="margin-top:18px;text-align:right">
-      <button type="button" id="cancelAddBlockModalBtn" class="btn sm ghost" style="color:var(--ink)">Закрити</button>
-    </div>
-  </div>
-</div>
-
-<script src="assets/js/site.js?v=7"></script>
-<script>
-(function() {
-  var DEFAULT_EMAILS = [
-    'gaga050819@gmail.com',
-    'polska.school@gmail.com'
-  ];
-
-  var CLIENT_ID = '749327851839-me3jil7t4ecdfgae838k20ljmukcatad.apps.googleusercontent.com';
-
-  var DEFAULT_SITE_CONTENT = {
-    contacts: {
-      phone1: '+380969539065',
-      phone1_display: '096 9539 065',
-      phone2: '+380934985678',
-      phone2_display: '+38 093 498 5678',
-      email: 'polska.school@gmail.com',
-      address1: 'м. Дрогобич, вул. Завалля 12',
-      address2: 'вул. Трускавецька 9',
-      director: 'Хлопек Адам Броніславович',
-      vicedirector: 'Качмар Ірина Іванівна'
-    },
-    announcement: {
-      enabled: false,
-      text: 'Триває набір учнів на новий навчальний рік! Запис за телефоном: 096 9539 065.'
-    },
-    pages: {
-      index: {
-        hero_title: 'Почніть шлях до вивчення польської мови',
-        hero_subtitle: 'Цікаве та якісне вивчення польської мови, культури та традицій для дітей та дорослих у Дрогобичі.'
-      },
-      pro_mene: {
-        hero_title: 'Про нашу школу',
-        hero_subtitle: 'Понад 25 років якісної освіти, польської культури та традицій у Дрогобичі.'
-      },
-      prajs_list: {
-        hero_title: 'Курси польської мови',
-        hero_subtitle: 'Ефективні групові та індивідуальні програми для дітей і дорослих. Офіційний сертифікат після завершення навчання.'
-      },
-      fotogalereya: {
-        hero_title: 'Фотогалерея',
-        hero_subtitle: 'Світлини з уроків, шкільних свят, концертів, подорожей та визначних подій нашої школи.'
-      },
-      ekskursiji: {
-        hero_title: 'Пізнавальні екскурсії',
-        hero_subtitle: 'Пізнавальні екскурсії польською мовою по Дрогобичу та подорожі до міст Польщі.'
-      },
-      uroczystosci: {
-        hero_title: 'Шкільні свята',
-        hero_subtitle: 'Традиції, святкові академії, концерти та урочисті заходи Польської суботньої школи.'
-      },
-      kontakti: {
-        hero_title: 'Контакти',
-        hero_subtitle: 'Зв\'яжіться з нами, щоб дізнатися подробиці щодо запису на курси, розкладу занять та навчання.'
-      }
-    },
-    gallery: {
-      deleted: [],
-      added: []
-    }
-  };
-
-  function getEmails() {
-    try {
-      var raw = localStorage.getItem('school_admin_emails');
-      if (raw) return JSON.parse(raw);
-    } catch(e) {}
-    return DEFAULT_EMAILS.slice();
-  }
-
-  function saveEmails(arr) {
-    try {
-      localStorage.setItem('school_admin_emails', JSON.stringify(arr));
-    } catch(e) {}
-  }
-
-  function getSheetUrl() {
-    try {
-      return (localStorage.getItem('school_sheet_url') || '').trim();
-    } catch(e) {
-      return '';
-    }
-  }
-
-  function saveSheetUrl(url) {
-    try {
-      localStorage.setItem('school_sheet_url', (url || '').trim());
-    } catch(e) {}
-  }
-
-  function getSiteContent() {
-    try {
-      var raw = localStorage.getItem('school_site_content');
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        return Object.assign({}, DEFAULT_SITE_CONTENT, parsed);
-      }
-    } catch(e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
-  }
-
-  function saveSiteContent(obj) {
-    try {
-      localStorage.setItem('school_site_content', JSON.stringify(obj));
-    } catch(e) {}
-  }
-
-  var authCard = document.getElementById('authCard');
-  var authIcon = document.getElementById('authIcon');
-  var lockIconSvg = document.getElementById('lockIconSvg');
-  var adminDash = document.getElementById('adminDash');
-  var authAlert = document.getElementById('authAlert');
-  var logoutBtn = document.getElementById('logoutBtn');
-  var currentAvatar = document.getElementById('currentAvatar');
-  var currentName = document.getElementById('currentName');
-  var currentEmail = document.getElementById('currentEmail');
-  var currentBadge = document.getElementById('currentBadge');
-  var emailsList = document.getElementById('emailsList');
-  var addEmailForm = document.getElementById('addEmailForm');
-  var newEmailInput = document.getElementById('newEmailInput');
-  var emailAlert = document.getElementById('emailAlert');
-  var testFormBtn = document.getElementById('testFormBtn');
-  var testAlert = document.getElementById('testAlert');
-  var googleBtnContainer = document.getElementById('googleBtnContainer');
-  var confettiCanvas = document.getElementById('confettiCanvas');
-  var customSheetUrl = document.getElementById('customSheetUrl');
-  var saveSheetUrlBtn = document.getElementById('saveSheetUrlBtn');
-  var sheetUrlAlert = document.getElementById('sheetUrlAlert');
-  var openSheetBtn = document.getElementById('openSheetBtn');
-  var totalPhotosCount = document.getElementById('totalPhotosCount');
-  var pageSelect = document.getElementById('pageSelect');
-  var pageHeroTitle = document.getElementById('pageHeroTitle');
-  var pageHeroSubtitle = document.getElementById('pageHeroSubtitle');
-  var contactPhone1 = document.getElementById('contactPhone1');
-  var contactEmail = document.getElementById('contactEmail');
-  var contactAddress1 = document.getElementById('contactAddress1');
-  var contactAddress2 = document.getElementById('contactAddress2');
-  var contactDirector = document.getElementById('contactDirector');
-  var contactViceDirector = document.getElementById('contactViceDirector');
-  var saveContentBtn = document.getElementById('saveContentBtn');
-  var contentAlert = document.getElementById('contentAlert');
-  var photoDropzone = document.getElementById('photoDropzone');
-  var photoFileInput = document.getElementById('photoFileInput');
-  var photoUrlInput = document.getElementById('photoUrlInput');
-  var photoTitleInput = document.getElementById('photoTitleInput');
-  var photoPreviewBox = document.getElementById('photoPreviewBox');
-  var photoPreviewImg = document.getElementById('photoPreviewImg');
-  var addPhotoBtn = document.getElementById('addPhotoBtn');
-  var photoAlert = document.getElementById('photoAlert');
-  var adminPhotosGrid = document.getElementById('adminPhotosGrid');
-  var resetDeletedPhotosBtn = document.getElementById('resetDeletedPhotosBtn');
-  var announcementEnabled = document.getElementById('announcementEnabled');
-  var announcementText = document.getElementById('announcementText');
-  var saveAnnouncementBtn = document.getElementById('saveAnnouncementBtn');
-  var announcementAlert = document.getElementById('announcementAlert');
-  var githubPatInput = document.getElementById('githubPatInput');
-  var publishToGithubBtn = document.getElementById('publishToGithubBtn');
-  var downloadBackupBtn = document.getElementById('downloadBackupBtn');
-  var resetAllBtn = document.getElementById('resetAllBtn');
-  var syncAlert = document.getElementById('syncAlert');
-
-  var livePageSelect = document.getElementById('livePageSelect');
-  var liveSiteFrame = document.getElementById('liveSiteFrame');
-  var liveFrameContainer = document.getElementById('liveFrameContainer');
-  var liveFrameUrlBadge = document.getElementById('liveFrameUrlBadge');
-  var vpDesktop = document.getElementById('vpDesktop');
-  var vpTablet = document.getElementById('vpTablet');
-  var vpMobile = document.getElementById('vpMobile');
-  var toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
-  var saveLiveChangesBtn = document.getElementById('saveLiveChangesBtn');
-  var reloadLiveFrameBtn = document.getElementById('reloadLiveFrameBtn');
-  var liveEditorAlert = document.getElementById('liveEditorAlert');
-  var addBlockBtn = document.getElementById('addBlockBtn');
-  var deleteActiveElementBtn = document.getElementById('deleteActiveElementBtn');
-  var resetLivePageBtn = document.getElementById('resetLivePageBtn');
-
-  var livePhotoModal = document.getElementById('livePhotoModal');
-  var closePhotoModalBtn = document.getElementById('closePhotoModalBtn');
-  var cancelPhotoModalBtn = document.getElementById('cancelPhotoModalBtn');
-  var applyPhotoModalBtn = document.getElementById('applyPhotoModalBtn');
-  var deleteTargetPhotoBtn = document.getElementById('deleteTargetPhotoBtn');
-  var livePhotoModalPreview = document.getElementById('livePhotoModalPreview');
-  var livePhotoFileInput = document.getElementById('livePhotoFileInput');
-  var livePhotoUrlInput = document.getElementById('livePhotoUrlInput');
-
-  var liveAddBlockModal = document.getElementById('liveAddBlockModal');
-  var closeAddBlockModalBtn = document.getElementById('closeAddBlockModalBtn');
-  var cancelAddBlockModalBtn = document.getElementById('cancelAddBlockModalBtn');
-  var addHeadingBtn = document.getElementById('addHeadingBtn');
-  var addParagraphBtn = document.getElementById('addParagraphBtn');
-  var addPhotoCardBtn = document.getElementById('addPhotoCardBtn');
-  var addListItemBtn = document.getElementById('addListItemBtn');
-
-  var isLiveEditMode = true;
-  var currentNewPhotoData = '';
-  var targetImageForModal = null;
-  var lastActiveElement = null;
-
-  function launchConfetti() {
-    if (!confettiCanvas) return;
-    var ctx = confettiCanvas.getContext('2d');
-    confettiCanvas.width = window.innerWidth;
-    confettiCanvas.height = window.innerHeight;
-    var particles = [];
-    var colors = ['#c8102e', '#ff4d6d', '#18864b', '#22c55e', '#0ea5e9', '#f59e0b', '#a855f7'];
-    for (var i = 0; i < 95; i++) {
-      particles.push({
-        x: confettiCanvas.width / 2,
-        y: confettiCanvas.height / 2 - 40,
-        r: Math.random() * 5 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 20,
-        vy: (Math.random() - 0.75) * 22,
-        alpha: 1
-      });
-    }
-    var startTime = Date.now();
-    function step() {
-      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      var progress = (Date.now() - startTime) / 2400;
-      if (progress > 1) {
-        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        return;
-      }
-      particles.forEach(function(p) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.45;
-        p.vx *= 0.985;
-        p.alpha = Math.max(0, 1 - progress);
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-      requestAnimationFrame(step);
-    }
-    step();
-  }
-
-  function triggerErrorState(msg) {
-    authAlert.className = 'admin-alert error';
-    authAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong>Доступ відхилено!</strong><br>' + msg + '</div>';
-    
-    authCard.classList.remove('shake');
-    void authCard.offsetWidth;
-    authCard.classList.add('shake');
-
-    authIcon.classList.remove('error');
-    void authIcon.offsetWidth;
-    authIcon.classList.add('error');
-
-    if (navigator.vibrate) {
-      try { navigator.vibrate([80, 50, 80]); } catch(e) {}
-    }
-
-    setTimeout(function() {
-      authIcon.classList.remove('error');
-    }, 1400);
-  }
-
-  function triggerSuccessTransition(userData) {
-    authIcon.classList.add('success');
-    lockIconSvg.innerHTML = '<path d="M20 6L9 17l-5-5"/>';
-    launchConfetti();
-
-    setTimeout(function() {
-      authCard.classList.add('fade-out');
-      setTimeout(function() {
-        showDashboard(userData);
-      }, 350);
-    }, 600);
-  }
-
-  function decodeJwt(token) {
-    var base64Url = token.split('.')[1];
-    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    var jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-    }).join(''));
-    return JSON.parse(jsonPayload);
-  }
-
-  function updateSheetLinkUI() {
-    var savedUrl = getSheetUrl();
-    if (savedUrl) {
-      openSheetBtn.href = savedUrl;
-      customSheetUrl.value = savedUrl;
-    } else {
-      openSheetBtn.href = 'https://docs.google.com/spreadsheets/u/0/';
-      customSheetUrl.value = '';
-    }
-  }
-
-  function populateContentFields() {
-    var c = getSiteContent();
-    if (pageSelect && pageHeroTitle && pageHeroSubtitle) {
-      var pKey = pageSelect.value;
-      if (c.pages && c.pages[pKey]) {
-        pageHeroTitle.value = c.pages[pKey].hero_title || '';
-        pageHeroSubtitle.value = c.pages[pKey].hero_subtitle || '';
-      } else {
-        pageHeroTitle.value = '';
-        pageHeroSubtitle.value = '';
-      }
-    }
-
-    if (contactPhone1 && c.contacts) {
-      contactPhone1.value = c.contacts.phone1_display || c.contacts.phone1 || '';
-      if (contactEmail) contactEmail.value = c.contacts.email || '';
-      if (contactAddress1) contactAddress1.value = c.contacts.address1 || '';
-      if (contactAddress2) contactAddress2.value = c.contacts.address2 || '';
-      if (contactDirector) contactDirector.value = c.contacts.director || '';
-      if (contactViceDirector) contactViceDirector.value = c.contacts.vicedirector || '';
-    }
-
-    if (c.announcement && announcementEnabled && announcementText) {
-      announcementEnabled.checked = !!c.announcement.enabled;
-      announcementText.value = c.announcement.text || '';
-    }
-
-    renderPhotosList();
-  }
-
-  var SAMPLE_GALLERY_PHOTOS = [
-    { src: 'assets/img/web/img_54_viber_image2-4.webp', title: 'Світлина 1' },
-    { src: 'assets/img/web/img_64_viber_image5_-_______-______-7.webp', title: 'Світлина 2' },
-    { src: 'assets/img/web/img_76_611DDE80-A139-4166-9CD3-06B0FB924C34.webp', title: 'Світлина 3' },
-    { src: 'assets/img/web/img_88_4F9A35B3-61D5-4EED-AEAC-263EDE0D0337.webp', title: 'Світлина 4' },
-    { src: 'assets/img/web/img_100_9A028132-F328-4202-8F97-DDBC80853691.webp', title: 'Світлина 5' },
-    { src: 'assets/img/web/img_112_D2436A37-B290-4159-9CDC-1DA1E65EFC73.webp', title: 'Світлина 6' },
-    { src: 'assets/img/web/img_124_08B09F6A-5C63-481B-8A32-A801E423EF16.webp', title: 'Світлина 7' },
-    { src: 'assets/img/web/img_136_9545145E-3ABD-4F9C-AA01-A94520B500CD.webp', title: 'Світлина 8' }
-  ];
-
-  function renderPhotosList() {
-    var c = getSiteContent();
-    var delList = (c.gallery && c.gallery.deleted) || [];
-    var addedList = (c.gallery && c.gallery.added) || [];
-    if (totalPhotosCount) {
-      totalPhotosCount.textContent = (102 - delList.length + addedList.length);
-    }
-    if (!adminPhotosGrid) return;
-    adminPhotosGrid.innerHTML = '';
-    var delList = (c.gallery && c.gallery.deleted) || [];
-    var addedList = (c.gallery && c.gallery.added) || [];
-
-    var allList = [];
-    addedList.forEach(function(item, idx) {
-      allList.push({ src: item.src, title: item.title || ('Додане фото ' + (idx + 1)), isAdded: true, idx: idx });
-    });
-    SAMPLE_GALLERY_PHOTOS.forEach(function(item) {
-      if (delList.indexOf(item.src) === -1) {
-        allList.push({ src: item.src, title: item.title, isAdded: false });
-      }
-    });
-
-    totalPhotosCount.textContent = (102 - delList.length + addedList.length);
-
-    allList.forEach(function(photo) {
-      var card = document.createElement('div');
-      card.className = 'admin-photo-card';
-      card.innerHTML = '<img class="admin-photo-thumb" src="' + window.schoolEsc(photo.src) + '" alt="' + window.schoolEsc(photo.title) + '"><div class="admin-photo-info"><div class="admin-photo-name">' + window.schoolEsc(photo.title) + '</div><button type="button" class="admin-photo-del">Видалити з сайту</button></div>';
-      
-      var delBtn = card.querySelector('.admin-photo-del');
-      delBtn.addEventListener('click', function() {
-        if (!confirm('Ви дійсно бажаєте видалити цю світлину з сайту?')) return;
-        var updated = getSiteContent();
-        if (photo.isAdded) {
-          updated.gallery.added = updated.gallery.added.filter(function(_, i) { return i !== photo.idx; });
-        } else {
-          if (!updated.gallery.deleted) updated.gallery.deleted = [];
-          updated.gallery.deleted.push(photo.src);
-        }
-        saveSiteContent(updated);
-        renderPhotosList();
-      });
-      adminPhotosGrid.appendChild(card);
-    });
-  }
-
-  function renderEmails() {
-    var list = getEmails();
-    emailsList.innerHTML = '';
-    list.forEach(function(em, idx) {
-      var li = document.createElement('li');
-      li.className = 'email-row';
-      var left = document.createElement('span');
-      left.className = 'email-name';
-      left.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--red)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' + window.schoolEsc(em);
-      li.appendChild(left);
-      if (list.length > 1) {
-        var delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'email-del-btn';
-        delBtn.innerHTML = 'Видалити';
-        delBtn.addEventListener('click', function() {
-          var updated = list.filter(function(_, i) { return i !== idx; });
-          saveEmails(updated);
-          renderEmails();
-        });
-        li.appendChild(delBtn);
-      }
-      emailsList.appendChild(li);
-    });
-  }
-
-  function compressImageFile(file, maxWidth, quality, callback) {
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      var img = new Image();
-      img.onload = function() {
-        var w = img.width;
-        var h = img.height;
-        if (w > maxWidth) {
-          h = Math.round((h * maxWidth) / w);
-          w = maxWidth;
-        }
-        var canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        var ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        var dataUrl = canvas.toDataURL('image/jpeg', quality || 0.82);
-        callback(dataUrl);
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function attachLiveEditorToFrame() {
-    try {
-      var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-      if (!doc) return;
-
-      var existingStyle = doc.getElementById('live-editor-styles');
-      if (!existingStyle) {
-        var style = doc.createElement('style');
-        style.id = 'live-editor-styles';
-        style.textContent = '.live-editable-hover{outline:2px dashed #c8102e !important;outline-offset:2px !important;cursor:text !important}.live-editable-active{outline:2px solid #18864b !important;outline-offset:2px !important;background:rgba(24,134,75,.06) !important}[contenteditable="true"]:focus{outline:2px solid #c8102e !important;outline-offset:2px !important}img.live-editable-img-hover{outline:3px dashed #c8102e !important;cursor:pointer !important}';
-        doc.head.appendChild(style);
-      }
-
-      var selector = 'h1, h2, h3, h4, h5, h6, p, span, a, button, li, .badge, .brand-title, .brand-sub, .section-tag, .contact-item, td, th';
-      var editableElements = doc.querySelectorAll(selector);
-
-      editableElements.forEach(function(el) {
-        if (el.closest('#lightbox') || el.closest('#toggle') || el.closest('#themeToggle') || el.closest('.lang-switch')) return;
-
-        el.setAttribute('contenteditable', isLiveEditMode ? 'true' : 'false');
-        el.setAttribute('spellcheck', 'false');
-
-        el.onclick = function(e) {
-          if (isLiveEditMode) {
-            lastActiveElement = el;
-            if (el.tagName === 'A' || el.tagName === 'BUTTON') {
-              e.preventDefault();
-            }
-          }
-        };
-
-        el.onmouseenter = function() {
-          if (isLiveEditMode && doc.activeElement !== el) {
-            el.classList.add('live-editable-hover');
-          }
-        };
-
-        el.onmouseleave = function() {
-          el.classList.remove('live-editable-hover');
-        };
-
-        el.onfocus = function() {
-          lastActiveElement = el;
-          el.classList.remove('live-editable-hover');
-          el.classList.add('live-editable-active');
-        };
-
-        el.onblur = function() {
-          el.classList.remove('live-editable-active');
-        };
-      });
-
-      var images = doc.querySelectorAll('img');
-      images.forEach(function(img) {
-        img.onmouseenter = function() {
-          if (isLiveEditMode) img.classList.add('live-editable-img-hover');
-        };
-        img.onmouseleave = function() {
-          img.classList.remove('live-editable-img-hover');
-        };
-        img.onclick = function(e) {
-          if (isLiveEditMode) {
-            e.preventDefault();
-            lastActiveElement = img;
-          }
-        };
-        img.ondblclick = function(e) {
-          if (!isLiveEditMode) return;
-          e.preventDefault();
-          lastActiveElement = img;
-          targetImageForModal = img;
-          livePhotoModalPreview.src = img.src;
-          livePhotoUrlInput.value = img.src.indexOf('data:') === 0 ? '' : img.src;
-          livePhotoFileInput.value = '';
-          livePhotoModal.style.display = 'flex';
-        };
-      });
-    } catch(err) {}
-  }
-
-  closePhotoModalBtn.addEventListener('click', function() {
-    livePhotoModal.style.display = 'none';
-  });
-  cancelPhotoModalBtn.addEventListener('click', function() {
-    livePhotoModal.style.display = 'none';
-  });
-  livePhotoFileInput.addEventListener('change', function(e) {
-    var file = e.target.files && e.target.files[0];
-    if (file) {
-      compressImageFile(file, 1200, 0.82, function(dataUrl) {
-        livePhotoModalPreview.src = dataUrl;
-        livePhotoUrlInput.value = '';
-      });
-    }
-  });
-  livePhotoUrlInput.addEventListener('input', function() {
-    var val = livePhotoUrlInput.value.trim();
-    if (val) livePhotoModalPreview.src = val;
-  });
-  applyPhotoModalBtn.addEventListener('click', function() {
-    if (targetImageForModal && livePhotoModalPreview.src) {
-      targetImageForModal.removeAttribute('srcset');
-      targetImageForModal.removeAttribute('sizes');
-      targetImageForModal.src = livePhotoModalPreview.src;
-    }
-    livePhotoModal.style.display = 'none';
-  });
-  deleteTargetPhotoBtn.addEventListener('click', function() {
-    if (!targetImageForModal) return;
-    if (confirm('Видалити цю світлину зі сторінки?')) {
-      var card = targetImageForModal.closest('.gallery-card, .photo-card, figure');
-      if (card && confirm('Видалити також картку/рамку цієї світлини?')) {
-        card.remove();
-      } else {
-        targetImageForModal.remove();
-      }
-      targetImageForModal = null;
-      lastActiveElement = null;
-      livePhotoModal.style.display = 'none';
-    }
-  });
-
-  addBlockBtn.addEventListener('click', function() {
-    liveAddBlockModal.style.display = 'flex';
-  });
-  closeAddBlockModalBtn.addEventListener('click', function() {
-    liveAddBlockModal.style.display = 'none';
-  });
-  cancelAddBlockModalBtn.addEventListener('click', function() {
-    liveAddBlockModal.style.display = 'none';
-  });
-
-  function insertNodeIntoLivePage(newEl) {
-    try {
-      var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-      if (!doc) return;
-      var mainEl = doc.querySelector('main');
-      if (!mainEl) return;
-      if (lastActiveElement && lastActiveElement.parentNode) {
-        lastActiveElement.parentNode.insertBefore(newEl, lastActiveElement.nextSibling);
-      } else {
-        mainEl.appendChild(newEl);
-      }
-      attachLiveEditorToFrame();
-      liveAddBlockModal.style.display = 'none';
-      if (newEl.scrollIntoView) {
-        newEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      if (newEl.focus) newEl.focus();
-    } catch(e) {}
-  }
-
-  addHeadingBtn.addEventListener('click', function() {
-    var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-    if (!doc) return;
-    var h2 = doc.createElement('h2');
-    h2.className = 'section-title reveal in';
-    h2.textContent = 'Новий заголовок розділу';
-    insertNodeIntoLivePage(h2);
-  });
-
-  addParagraphBtn.addEventListener('click', function() {
-    var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-    if (!doc) return;
-    var p = doc.createElement('p');
-    p.className = 'lead reveal in';
-    p.textContent = 'Новий абзац тексту. Клікніть, щоб редагувати цей текст.';
-    insertNodeIntoLivePage(p);
-  });
-
-  addPhotoCardBtn.addEventListener('click', function() {
-    var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-    if (!doc) return;
-    var card = doc.createElement('div');
-    card.className = 'gallery-card reveal in';
-    card.style.margin = '20px 0';
-    card.innerHTML = '<img src="assets/img/1.jpg" alt="Нове фото" style="border-radius:12px;max-width:100%"><p style="margin-top:8px;font-weight:600">Підпис до нового фото (двічі клікніть на фото для заміни)</p>';
-    insertNodeIntoLivePage(card);
-  });
-
-  addListItemBtn.addEventListener('click', function() {
-    var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-    if (!doc) return;
-    var li = doc.createElement('li');
-    li.textContent = 'Новий пункт списку. Клікніть для редагування.';
-    if (lastActiveElement && (lastActiveElement.tagName === 'LI' || lastActiveElement.tagName === 'UL' || lastActiveElement.tagName === 'OL')) {
-      if (lastActiveElement.tagName === 'LI') {
-        lastActiveElement.parentNode.insertBefore(li, lastActiveElement.nextSibling);
-      } else {
-        lastActiveElement.appendChild(li);
-      }
-      attachLiveEditorToFrame();
-      liveAddBlockModal.style.display = 'none';
-      li.focus();
-    } else {
-      var ul = doc.createElement('ul');
-      ul.className = 'reveal in';
-      ul.appendChild(li);
-      insertNodeIntoLivePage(ul);
-    }
-  });
-
-  deleteActiveElementBtn.addEventListener('click', function() {
-    try {
-      var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-      if (!doc) return;
-      var mainEl = doc.querySelector('main');
-      if (!lastActiveElement || lastActiveElement === doc.body || lastActiveElement === mainEl || lastActiveElement === doc.documentElement) {
-        alert('Будь ласка, спочатку клікніть на той текст, фото або блок у вікні сайту, який ви бажаєте видалити.');
-        return;
-      }
-      if (confirm('Ви дійсно бажаєте видалити вибраний елемент зі сторінки?')) {
-        var el = lastActiveElement;
-        lastActiveElement = null;
-        el.remove();
-      }
-    } catch(e) {}
-  });
-
-  liveSiteFrame.addEventListener('load', function() {
-    liveFrameUrlBadge.textContent = livePageSelect.value;
-    attachLiveEditorToFrame();
-  });
-
-  livePageSelect.addEventListener('change', function() {
-    liveSiteFrame.src = livePageSelect.value;
-    liveFrameUrlBadge.textContent = livePageSelect.value;
-  });
-
-  vpDesktop.addEventListener('click', function() {
-    liveFrameContainer.style.maxWidth = '100%';
-    vpDesktop.style.background = 'var(--red)';
-    vpDesktop.style.color = '#ffffff';
-    vpTablet.style.background = 'transparent';
-    vpTablet.style.color = 'var(--ink)';
-    vpMobile.style.background = 'transparent';
-    vpMobile.style.color = 'var(--ink)';
-  });
-
-  vpTablet.addEventListener('click', function() {
-    liveFrameContainer.style.maxWidth = '768px';
-    vpTablet.style.background = 'var(--red)';
-    vpTablet.style.color = '#ffffff';
-    vpDesktop.style.background = 'transparent';
-    vpDesktop.style.color = 'var(--ink)';
-    vpMobile.style.background = 'transparent';
-    vpMobile.style.color = 'var(--ink)';
-  });
-
-  vpMobile.addEventListener('click', function() {
-    liveFrameContainer.style.maxWidth = '390px';
-    vpMobile.style.background = 'var(--red)';
-    vpMobile.style.color = '#ffffff';
-    vpDesktop.style.background = 'transparent';
-    vpDesktop.style.color = 'var(--ink)';
-    vpTablet.style.background = 'transparent';
-    vpTablet.style.color = 'var(--ink)';
-  });
-
-  toggleEditModeBtn.addEventListener('click', function() {
-    isLiveEditMode = !isLiveEditMode;
-    var svgEdit = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
-    var svgEye = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-    toggleEditModeBtn.innerHTML = isLiveEditMode ? svgEdit + 'Режим редагування: УВІМКНЕНО' : svgEye + 'Режим перегляду: УВІМКНЕНО';
-    toggleEditModeBtn.style.background = isLiveEditMode ? '#18864b' : '#2563eb';
-    attachLiveEditorToFrame();
-  });
-
-  reloadLiveFrameBtn.addEventListener('click', function() {
-    liveSiteFrame.src = livePageSelect.value;
-  });
-
-  saveLiveChangesBtn.addEventListener('click', function() {
-    try {
-      var doc = liveSiteFrame.contentDocument || liveSiteFrame.contentWindow.document;
-      if (!doc) throw new Error('Немає доступу до сторінки');
-
-      var mainEl = doc.querySelector('main');
-      if (!mainEl) throw new Error('Елемент main не знайдено на сторінці');
-
-      var clone = mainEl.cloneNode(true);
-
-      clone.querySelectorAll('[contenteditable]').forEach(function(el) {
-        el.removeAttribute('contenteditable');
-        el.removeAttribute('spellcheck');
-        el.classList.remove('live-editable-hover', 'live-editable-active');
-        if (!el.getAttribute('class') || !el.getAttribute('class').trim()) {
-          el.removeAttribute('class');
-        }
-      });
-
-      clone.querySelectorAll('img.live-editable-img-hover').forEach(function(img) {
-        img.classList.remove('live-editable-img-hover');
-        if (!img.getAttribute('class') || !img.getAttribute('class').trim()) {
-          img.removeAttribute('class');
-        }
-      });
-
-      clone.querySelectorAll('.live-editor-ui, #live-editor-styles').forEach(function(el) {
-        el.remove();
-      });
-
-      clone.querySelectorAll('#dots').forEach(function(el) {
-        el.innerHTML = '';
-      });
-
-      clone.querySelectorAll('.reveal.in, .frame.in').forEach(function(el) {
-        el.classList.remove('in');
-      });
-
-      var cleanHtml = clone.innerHTML;
-      var curPage = livePageSelect.value;
-      var filename = curPage.substring(curPage.lastIndexOf('/') + 1) || 'index.html';
-
-      localStorage.setItem('school_page_main_' + filename, cleanHtml);
-
-      var c = getSiteContent();
-      if (!c.page_html) c.page_html = {};
-      c.page_html[filename] = cleanHtml;
-
-      var footerEl = doc.querySelector('footer');
-      if (footerEl) {
-        var fClone = footerEl.cloneNode(true);
-        fClone.querySelectorAll('[contenteditable]').forEach(function(el) {
-          el.removeAttribute('contenteditable');
-          el.removeAttribute('spellcheck');
-          el.classList.remove('live-editable-hover', 'live-editable-active');
-          if (!el.getAttribute('class') || !el.getAttribute('class').trim()) {
-            el.removeAttribute('class');
-          }
-        });
-        fClone.querySelectorAll('.live-editor-ui').forEach(function(el) { el.remove(); });
-        var fClean = fClone.innerHTML;
-        localStorage.setItem('school_page_footer', fClean);
-        c.page_footer = fClean;
-      }
-
-      var heroH1 = doc.querySelector('.page-hero h1, .hero h1');
-      var heroP = doc.querySelector('.page-hero p, .hero p');
-      var pKey = 'index';
-      if (curPage.indexOf('pro-mene') !== -1) pKey = 'pro_mene';
-      else if (curPage.indexOf('prajs-list') !== -1) pKey = 'prajs_list';
-      else if (curPage.indexOf('fotogalereya') !== -1) pKey = 'fotogalereya';
-      else if (curPage.indexOf('ekskursiji') !== -1) pKey = 'ekskursiji';
-      else if (curPage.indexOf('uroczystosci') !== -1) pKey = 'uroczystosci';
-      else if (curPage.indexOf('kontakti') !== -1) pKey = 'kontakti';
-
-      if (!c.pages) c.pages = {};
-      if (!c.pages[pKey]) c.pages[pKey] = {};
-
-      if (heroH1) c.pages[pKey].hero_title = heroH1.innerText.trim();
-      if (heroP) c.pages[pKey].hero_subtitle = heroP.innerText.trim();
-
-      saveSiteContent(c);
-      populateContentFields();
-
-      liveEditorAlert.className = 'admin-alert success';
-      liveEditorAlert.style.display = 'flex';
-      liveEditorAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Всі зміни на сторінці ' + filename + ' успішно збережено наживо!</div>';
-      launchConfetti();
-      setTimeout(function() { liveEditorAlert.style.display = 'none'; }, 4500);
-    } catch(err) {
-      liveEditorAlert.className = 'admin-alert error';
-      liveEditorAlert.style.display = 'flex';
-      liveEditorAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg><div>Помилка збереження: ' + err.message + '</div>';
-    }
-  });
-
-  resetLivePageBtn.addEventListener('click', function() {
-    var curPage = livePageSelect.value;
-    var filename = curPage.substring(curPage.lastIndexOf('/') + 1) || 'index.html';
-    if (!confirm('Скинути всі внесені зміни на сторінці ' + filename + ' до оригінального початкового вигляду?')) return;
-    
-    localStorage.removeItem('school_page_main_' + filename);
-    var c = getSiteContent();
-    if (c.page_html && c.page_html[filename]) {
-      delete c.page_html[filename];
-      saveSiteContent(c);
-    }
-    liveSiteFrame.src = livePageSelect.value;
-    liveEditorAlert.className = 'admin-alert success';
-    liveEditorAlert.style.display = 'flex';
-    liveEditorAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Сторінку ' + filename + ' успішно скинуто до оригіналу!</div>';
-    setTimeout(function() { liveEditorAlert.style.display = 'none'; }, 4000);
-  });
-
-  function showDashboard(userData) {
-    authCard.style.display = 'none';
-    authCard.classList.remove('fade-out');
-    adminDash.classList.add('active');
-    logoutBtn.style.display = 'inline-flex';
-    currentEmail.textContent = userData.email;
-    currentName.textContent = 'Вітаємо, ' + (userData.name || 'Адміністратор') + '!';
-    if (userData.picture) {
-      currentAvatar.src = userData.picture;
-    }
-    currentBadge.innerHTML = 'Підтверджено Google <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:3px"><polyline points="20 6 9 17 4 12"/></svg>';
-    currentBadge.style.color = '#18864b';
-    renderEmails();
-    updateSheetLinkUI();
-    populateContentFields();
-    attachLiveEditorToFrame();
-    try {
-      sessionStorage.setItem('admin_session', JSON.stringify(userData));
-    } catch(e) {}
-  }
-
-  function showAuth() {
-    authCard.style.display = 'block';
-    authCard.classList.remove('fade-out', 'shake');
-    authIcon.classList.remove('success', 'error');
-    lockIconSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
-    adminDash.classList.remove('active');
-    logoutBtn.style.display = 'none';
-    authAlert.style.display = 'none';
-    try {
-      sessionStorage.removeItem('admin_session');
-    } catch(e) {}
-    if (window.google && window.google.accounts && window.google.accounts.id) {
-      window.google.accounts.id.disableAutoSelect();
-    }
-    initGoogleBtn();
-  }
-
-  function handleCredentialResponse(response) {
-    authAlert.style.display = 'none';
-    try {
-      var payload = decodeJwt(response.credential);
-      var email = (payload.email || '').trim().toLowerCase();
-      var list = getEmails().map(function(s) { return s.trim().toLowerCase(); });
-
-      if (!payload.email_verified) {
-        authAlert.className = 'admin-alert error';
-        authAlert.style.display = 'flex';
-        authAlert.textContent = 'Помилка: Google-акаунт ' + email + ' не має підтвердженої адреси.';
-        return;
-      }
-
-      if (list.indexOf(email) === -1) {
-        authAlert.className = 'admin-alert error';
-        authAlert.style.display = 'flex';
-        authAlert.textContent = 'Доступ заборонено: Google-пошту ' + email + ' не знайдено у списку дозволених адміністраторів школи.';
-        return;
-      }
-
-      showDashboard({
-        email: email,
-        name: payload.name || email,
-        picture: payload.picture || 'assets/icons/school-emblem.jpg',
-        authType: 'google'
-      });
-    } catch(err) {
-      authAlert.className = 'admin-alert error';
-      authAlert.style.display = 'flex';
-      authAlert.textContent = 'Помилка розпізнавання Google-авторизації: ' + err.message;
-    }
-  }
-
-  function initGoogleBtn() {
-    googleBtnContainer.innerHTML = '';
-    if (window.google && window.google.accounts && window.google.accounts.id) {
-      window.google.accounts.id.initialize({
-        client_id: CLIENT_ID,
-        callback: handleCredentialResponse,
-        auto_select: false
-      });
-      window.google.accounts.id.renderButton(googleBtnContainer, {
-        theme: 'filled_blue',
-        size: 'large',
-        text: 'signin_with',
-        shape: 'pill',
-        logo_alignment: 'left',
-        width: 290
-      });
-    } else {
-      setTimeout(initGoogleBtn, 250);
-    }
-  }
-
-  document.querySelectorAll('.dash-tab-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.dash-tab-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      var targetId = btn.getAttribute('data-tab');
-      var targetPane = document.getElementById(targetId);
-      if (targetPane) {
-        targetPane.classList.add('active');
-        if (targetId === 'tab-live-editor') {
-          setTimeout(attachLiveEditorToFrame, 200);
-        }
-      }
-    });
-  });
-
-  if (pageSelect) {
-    pageSelect.addEventListener('change', function() {
-      populateContentFields();
-    });
-  }
-
-  saveSheetUrlBtn.addEventListener('click', function() {
-    var val = (customSheetUrl.value || '').trim();
-    saveSheetUrl(val);
-    updateSheetLinkUI();
-    sheetUrlAlert.className = 'admin-alert success';
-    sheetUrlAlert.style.display = 'flex';
-    sheetUrlAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Посилання на Google Таблицю успішно збережено!</div>';
-    setTimeout(function() { sheetUrlAlert.style.display = 'none'; }, 4000);
-  });
-
-  if (saveContentBtn && pageSelect) {
-    saveContentBtn.addEventListener('click', function() {
-      var c = getSiteContent();
-      var pKey = pageSelect.value;
-      if (!c.pages) c.pages = {};
-      if (!c.pages[pKey]) c.pages[pKey] = {};
-      c.pages[pKey].hero_title = pageHeroTitle.value.trim();
-      c.pages[pKey].hero_subtitle = pageHeroSubtitle.value.trim();
-
-      if (!c.contacts) c.contacts = {};
-      c.contacts.phone1_display = contactPhone1.value.trim();
-      c.contacts.phone1 = contactPhone1.value.replace(/[^0-9+]/g, '');
-      c.contacts.email = contactEmail.value.trim();
-      c.contacts.address1 = contactAddress1.value.trim();
-      c.contacts.address2 = contactAddress2.value.trim();
-      c.contacts.director = contactDirector.value.trim();
-      c.contacts.vicedirector = contactViceDirector.value.trim();
-
-      saveSiteContent(c);
-      contentAlert.className = 'admin-alert success';
-      contentAlert.style.display = 'flex';
-      contentAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Зміни текстів успішно збережено та застосовано до сайту!</div>';
-      setTimeout(function() { contentAlert.style.display = 'none'; }, 4500);
-    });
-  }
-
-  if (photoDropzone && photoFileInput) {
-    photoDropzone.addEventListener('click', function() {
-      photoFileInput.click();
-    });
-  }
-
-  if (photoFileInput && photoPreviewImg && photoPreviewBox) {
-    photoFileInput.addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(evt) {
-        currentNewPhotoData = evt.target.result;
-        photoPreviewImg.src = currentNewPhotoData;
-        photoPreviewBox.style.display = 'block';
-        if (photoTitleInput && !photoTitleInput.value) {
-          photoTitleInput.value = file.name.replace(/\.[^/.]+$/, '');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  if (photoUrlInput && photoPreviewImg && photoPreviewBox) {
-    photoUrlInput.addEventListener('input', function() {
-      var url = photoUrlInput.value.trim();
-      if (url) {
-        currentNewPhotoData = url;
-        photoPreviewImg.src = url;
-        photoPreviewBox.style.display = 'block';
-      }
-    });
-  }
-
-  if (addPhotoBtn) {
-    addPhotoBtn.addEventListener('click', function() {
-      if (!currentNewPhotoData) {
-        alert('Будь ласка, оберіть фотографію або вставте посилання на неї.');
-        return;
-      }
-      var title = (photoTitleInput ? photoTitleInput.value.trim() : '') || 'Нова світлина';
-      var c = getSiteContent();
-      if (!c.gallery) c.gallery = {};
-      if (!c.gallery.added) c.gallery.added = [];
-      c.gallery.added.push({ src: currentNewPhotoData, title: title });
-      saveSiteContent(c);
-
-      if (photoFileInput) photoFileInput.value = '';
-      if (photoUrlInput) photoUrlInput.value = '';
-      if (photoTitleInput) photoTitleInput.value = '';
-      if (photoPreviewBox) photoPreviewBox.style.display = 'none';
-      currentNewPhotoData = '';
-
-      if (photoAlert) {
-        photoAlert.className = 'admin-alert success';
-        photoAlert.style.display = 'flex';
-        photoAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Світлину успішно додано до сайту!</div>';
-        setTimeout(function() { photoAlert.style.display = 'none'; }, 4000);
-      }
-      renderPhotosList();
-    });
-  }
-
-  if (resetDeletedPhotosBtn) {
-    resetDeletedPhotosBtn.addEventListener('click', function() {
-      if (!confirm('Відновити всі раніше видалені фотографії?')) return;
-      var c = getSiteContent();
-      if (c.gallery) c.gallery.deleted = [];
-      saveSiteContent(c);
-      renderPhotosList();
-    });
-  }
-
-  saveAnnouncementBtn.addEventListener('click', function() {
-    var c = getSiteContent();
-    if (!c.announcement) c.announcement = {};
-    c.announcement.enabled = announcementEnabled.checked;
-    c.announcement.text = announcementText.value.trim();
-    saveSiteContent(c);
-
-    announcementAlert.className = 'admin-alert success';
-    announcementAlert.style.display = 'flex';
-    announcementAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Налаштування оголошення збережено!</div>';
-    setTimeout(function() { announcementAlert.style.display = 'none'; }, 4000);
-  });
-
-  addEmailForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var newEm = (newEmailInput.value || '').trim().toLowerCase();
-    if (!newEm) return;
-    var list = getEmails();
-    if (list.map(function(s) { return s.toLowerCase(); }).indexOf(newEm) !== -1) {
-      alert('Ця пошта вже є у списку!');
-      return;
-    }
-    list.push(newEm);
-    saveEmails(list);
-    renderEmails();
-    newEmailInput.value = '';
-    emailAlert.className = 'admin-alert success';
-    emailAlert.style.display = 'flex';
-    emailAlert.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Адміністратора успішно додано!</div>';
-    setTimeout(function() { emailAlert.style.display = 'none'; }, 3500);
-  });
-
-  if (publishToGithubBtn) {
-    publishToGithubBtn.addEventListener('click', function() {
-      var pat = (githubPatInput ? githubPatInput.value : '').trim();
-      if (!pat) return;
-    });
-  }
-
-  if (downloadBackupBtn) {
-    downloadBackupBtn.addEventListener('click', function() {
-      var c = getSiteContent();
-      var dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(c, null, 2));
-      var a = document.createElement('a');
-      a.setAttribute('href', dataStr);
-      a.setAttribute('download', 'site-content.json');
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    });
-  }
-
-  if (resetAllBtn) {
-    resetAllBtn.addEventListener('click', function() {
-      if (!confirm('Скинути всі тексти, фотографії та налаштування сайту до початкового стану?')) return;
-      localStorage.removeItem('school_site_content');
-      Object.keys(localStorage).forEach(function(k) {
-        if (k.indexOf('school_page_main_') === 0 || k === 'school_page_footer') {
-          localStorage.removeItem(k);
-        }
-      });
-      populateContentFields();
-      liveSiteFrame.src = livePageSelect.value;
-    });
-  }
-
-  testFormBtn.addEventListener('click', function() {
-    testAlert.className = 'admin-alert';
-    testAlert.style.display = 'flex';
-    testAlert.textContent = 'Надсилаю тестову заявку до Google Таблиці...';
-
-    var scriptUrl = 'https://script.google.com/macros/s/AKfycbz2jZP8Ab1ufSVX2M9_-3bcNmv6pbe4eaECdSX7qTmAHgQSmf7k3sbX84Z0xjv-E4lOyg/exec';
-    var payload = {
-      type: 'test',
-      name: 'Тест з Адмін-панелі',
-      phone: '+380969539065',
-      email: 'admin.test@school.pl',
-      message: 'Тестова заявка для перевірки з адмін-меню',
-      date: new Date().toLocaleString('uk-UA'),
-      token: 'PSS_DROHOBYCZ_2026_SECURE',
-      honeypot: ''
-    };
-
-    window.schoolSend(scriptUrl, payload).then(function(result) {
-      testAlert.className = 'admin-alert ' + (result === 'ok' ? 'success' : 'error');
-      testAlert.style.display = 'flex';
-      testAlert.textContent = result === 'ok'
-        ? 'Сервер підтвердив отримання тестової заявки.'
-        : (result === 'unknown'
-          ? 'Запит надіслано, але відповідь скрипта прочитати не вдалося. Перевірте, чи з\'явився рядок у Google Таблиці.'
-          : 'Помилка: тестову заявку не прийнято.');
-    });
-  });
-
-  logoutBtn.addEventListener('click', function() {
-    showAuth();
-  });
-
-  var savedSession = null;
-  try {
-    var rawSession = sessionStorage.getItem('admin_session');
-    if (rawSession) savedSession = JSON.parse(rawSession);
-  } catch(e) {}
-
-  if (savedSession && savedSession.email) {
-    showDashboard(savedSession);
-  } else {
-    initGoogleBtn();
-  }
-  initAdminReviews();
-  initAdminNews();
-
-  function initAdminNews() {
-    var form = document.getElementById('adminAddNewsForm');
-    var titleInput = document.getElementById('newsTitleInput');
-    var categorySelect = document.getElementById('newsCategorySelect');
-    var dateInput = document.getElementById('newsDateInput');
-    var photoUrlInput = document.getElementById('newsPhotoUrlInput');
-    var photoDropzone = document.getElementById('newsPhotoDropzone');
-    var photoFileInput = document.getElementById('newsPhotoFileInput');
-    var previewBox = document.getElementById('newsPhotoPreviewBox');
-    var previewImg = document.getElementById('newsPhotoPreviewImg');
-    var textInput = document.getElementById('newsTextInput');
-    var submitBtn = document.getElementById('submitNewsBtn');
-    var cancelEditBtn = document.getElementById('cancelNewsEditBtn');
-    var alertBox = document.getElementById('newsAlert');
-    var gridEl = document.getElementById('adminNewsGrid');
-    var countEl = document.getElementById('adminNewsCount');
-    if (!form || !gridEl) return;
-
-    var DEFAULT_ADMIN_NEWS = [];
-
-    var currentPhotoData = '';
-    var editingNewsId = null;
-
-    function getTodayFormatted() {
-      var d = new Date();
-      var months = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
-      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
-    }
-    dateInput.value = getTodayFormatted();
-
-    function getStoredNews() {
-      try {
-        var raw = localStorage.getItem('school_news_list');
-        if (raw) return JSON.parse(raw);
-      } catch(e) {}
-      return [];
-    }
-
-    function getDeletedNewsIds() {
-      try {
-        var raw = localStorage.getItem('school_deleted_news');
-        if (raw) return JSON.parse(raw);
-      } catch(e) {}
-      return [];
-    }
-
-    function saveCustomNews(arr) {
-      localStorage.setItem('school_news_list', JSON.stringify(arr));
-    }
-
-    function saveDeletedNewsIds(arr) {
-      localStorage.setItem('school_deleted_news', JSON.stringify(arr));
-    }
-
-    function getFullAdminNewsList() {
-      var custom = getStoredNews();
-      var del = getDeletedNewsIds();
-      var base = DEFAULT_ADMIN_NEWS.filter(function(item) {
-        return del.indexOf(item.id) === -1 && !custom.some(function(c) { return c.id === item.id; });
-      });
-      return custom.concat(base);
-    }
-
-    if (photoDropzone && photoFileInput) {
-      photoDropzone.addEventListener('click', function() {
-        photoFileInput.click();
-      });
-      photoFileInput.addEventListener('change', function(e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function(evt) {
-          currentPhotoData = evt.target.result;
-          previewImg.src = currentPhotoData;
-          previewBox.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    if (photoUrlInput) {
-      photoUrlInput.addEventListener('input', function() {
-        var u = photoUrlInput.value.trim();
-        if (u) {
-          currentPhotoData = u;
-          previewImg.src = u;
-          previewBox.style.display = 'block';
-        }
-      });
-    }
-
-    function resetNewsForm() {
-      form.reset();
-      editingNewsId = null;
-      currentPhotoData = '';
-      previewImg.src = '';
-      previewBox.style.display = 'none';
-      dateInput.value = getTodayFormatted();
-      submitBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> + Опублікувати новину на сайті';
-      if (cancelEditBtn) cancelEditBtn.style.display = 'none';
-    }
-
-    if (cancelEditBtn) {
-      cancelEditBtn.addEventListener('click', resetNewsForm);
-    }
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var title = titleInput.value.trim();
-      var category = categorySelect.value;
-      var date = dateInput.value.trim();
-      var text = textInput.value.trim();
-      var photo = currentPhotoData || photoUrlInput.value.trim() || 'assets/img/web/img_45_IMG_6320.webp';
-
-      if (!title || !text) {
-        alert('Будь ласка, заповніть заголовок та текст новини.');
-        return;
-      }
-
-      var customList = getStoredNews();
-
-      if (editingNewsId) {
-        var found = false;
-        for (var i = 0; i < customList.length; i++) {
-          if (customList[i].id === editingNewsId) {
-            customList[i].title = title;
-            customList[i].category = category;
-            customList[i].date = date;
-            customList[i].photo = photo;
-            customList[i].text = text;
-            customList[i].excerpt = text.substring(0, 140) + '...';
-            found = true;
-            break;
-          }
-        }
-        if (!found) {
-          customList.unshift({
-            id: editingNewsId,
-            title: title,
-            category: category,
-            date: date,
-            photo: photo,
-            text: text,
-            excerpt: text.substring(0, 140) + '...'
-          });
-        }
-      } else {
-        var newItem = {
-          id: 'news-' + Date.now(),
-          title: title,
-          category: category,
-          date: date,
-          photo: photo,
-          text: text,
-          excerpt: text.substring(0, 140) + '...'
-        };
-        customList.unshift(newItem);
-      }
-
-      saveCustomNews(customList);
-      resetNewsForm();
-      renderAdminNewsList();
-
-      alertBox.className = 'admin-alert success';
-      alertBox.style.display = 'flex';
-      alertBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><div>Новину успішно збережено та опубліковано на сайті!</div>';
-      setTimeout(function() { alertBox.style.display = 'none'; }, 4000);
-    });
-
-    function renderAdminNewsList() {
-      var all = getFullAdminNewsList();
-      if (countEl) countEl.textContent = all.length + ' новин';
-
-      if (all.length === 0) {
-        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 16px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:12px">Немає жодної новини. Додайте першу через форму вище.</div>';
-        return;
-      }
-
-      var html = '';
-      all.forEach(function(item) {
-        var thumb = window.schoolEsc(item.photo || 'assets/img/web/img_45_IMG_6320.webp');
-        html += '<div class="admin-photo-card" style="display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)">' +
-          '<div style="position:relative;height:160px;overflow:hidden;background:#e2e8f0">' +
-            '<img src="' + thumb + '" alt="' + window.schoolEsc(item.title) + '" style="width:100%;height:100%;object-fit:cover">' +
-            '<span style="position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px">' + window.schoolEsc(item.category || 'Подія') + '</span>' +
-          '</div>' +
-          '<div style="padding:14px;display:flex;flex-direction:column;flex:1;gap:6px">' +
-            '<div style="font-size:.78rem;color:var(--ink-soft);font-weight:600">' + window.schoolEsc(item.date) + '</div>' +
-            '<div style="font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:6px">' + window.schoolEsc(item.title) + '</div>' +
-            '<div style="margin-top:auto;display:flex;gap:8px;padding-top:10px">' +
-              '<button type="button" class="btn sm ghost edit-news-btn" data-id="' + window.schoolEsc(item.id) + '" style="flex:1;color:var(--ink);border-color:var(--line)">Редагувати</button>' +
-              '<button type="button" class="btn sm ghost del-news-btn" data-id="' + window.schoolEsc(item.id) + '" style="color:var(--red);border-color:var(--line)">Видалити</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      });
-
-      gridEl.innerHTML = html;
-
-      gridEl.querySelectorAll('.edit-news-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = btn.getAttribute('data-id');
-          var item = all.find(function(n) { return n.id === id; });
-          if (!item) return;
-          editingNewsId = item.id;
-          titleInput.value = item.title || '';
-          categorySelect.value = item.category || 'Подія';
-          dateInput.value = item.date || getTodayFormatted();
-          currentPhotoData = item.photo || '';
-          if (currentPhotoData) {
-            previewImg.src = currentPhotoData;
-            previewBox.style.display = 'block';
-          }
-          textInput.value = item.text || item.excerpt || '';
-          submitBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Зберегти зміни новини';
-          if (cancelEditBtn) cancelEditBtn.style.display = 'inline-block';
-          form.scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      gridEl.querySelectorAll('.del-news-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = btn.getAttribute('data-id');
-          if (!confirm('Ви дійсно бажаєте видалити цю новину з сайту?')) return;
-          var customList = getStoredNews();
-          var filtered = customList.filter(function(n) { return n.id !== id; });
-          saveCustomNews(filtered);
-
-          var delIds = getDeletedNewsIds();
-          if (delIds.indexOf(id) === -1) {
-            delIds.push(id);
-            saveDeletedNewsIds(delIds);
-          }
-          renderAdminNewsList();
-        });
-      });
-    }
-
-    renderAdminNewsList();
-  }
-
-
-  function initAdminReviews() {
-    var listEl = document.getElementById('adminReviewsList');
-    var badgeEl = document.getElementById('adminPendingBadge');
-    var statTotal = document.getElementById('statTotalReviews');
-    var statPending = document.getElementById('statPendingReviews');
-    var statApproved = document.getElementById('statApprovedReviews');
-    if (!listEl) return;
-
-    var DEFAULT_APPROVED = [];
-
-        function getPendingReviews() {
-      try {
-        var raw = localStorage.getItem('school_pending_reviews');
-        if (raw) return JSON.parse(raw);
-      } catch(e) {}
-      return [];
-    }
-
-    function getApprovedReviews() {
-      try {
-        var raw = localStorage.getItem('school_approved_reviews');
-        if (raw) return JSON.parse(raw);
-      } catch(e) {}
-      return [];
-    }
-
-    function savePendingReviews(arr) {
-      localStorage.setItem('school_pending_reviews', JSON.stringify(arr));
-    }
-
-    function saveApprovedReviews(arr) {
-      localStorage.setItem('school_approved_reviews', JSON.stringify(arr));
-    }
-
-    function renderAdminReviews() {
-      var pending = getPendingReviews();
-      var customApproved = getApprovedReviews();
-      var allApproved = DEFAULT_APPROVED.concat(customApproved);
-
-      var totalCount = pending.length + allApproved.length;
-      if (statTotal) statTotal.textContent = totalCount;
-      if (statPending) statPending.textContent = pending.length;
-      if (statApproved) statApproved.textContent = allApproved.length;
-
-      if (badgeEl) {
-        if (pending.length > 0) {
-          badgeEl.textContent = pending.length;
-          badgeEl.style.display = 'inline-block';
-        } else {
-          badgeEl.style.display = 'none';
-        }
-      }
-
-      var items = [];
-      pending.forEach(function(r) { r.isPending = true; items.push(r); });
-      customApproved.forEach(function(r) { r.isPending = false; items.push(r); });
-      DEFAULT_APPROVED.forEach(function(r) { r.isPending = false; r.isDefault = true; items.push(r); });
-
-      if (items.length === 0) {
-        listEl.innerHTML = '<div style="padding:24px;text-align:center;color:var(--ink-soft)">Немає відгуків для відображення.</div>';
-        return;
-      }
-
-      var html = '';
-      items.forEach(function(r) {
-        var statusBadge = r.isPending
-          ? '<span style="background:#fef3c7;color:#b45309;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700">Очікує модерації</span>'
-          : '<span style="background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700">Опубліковано</span>';
-
-        var stars = '★'.repeat(r.rating || 5);
-        var photoSrc = window.schoolEsc(r.photo || 'assets/icons/school-emblem.jpg');
-
-        var actionBtns = '';
-        if (r.isPending) {
-          actionBtns = '<button type="button" class="btn sm" data-approve="' + window.schoolEsc(r.id) + '" style="background:#16a34a;border-color:#16a34a;padding:6px 14px;font-size:.82rem">Схвалити</button>' +
-                       '<button type="button" class="btn sm ghost" data-delete="' + window.schoolEsc(r.id) + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
-        } else if (!r.isDefault) {
-          actionBtns = '<button type="button" class="btn sm ghost" data-unapprove="' + window.schoolEsc(r.id) + '" style="padding:6px 12px;font-size:.82rem">Приховати</button>' +
-                       '<button type="button" class="btn sm ghost" data-delete-approved="' + window.schoolEsc(r.id) + '" style="color:var(--red);border-color:var(--line);padding:6px 12px;font-size:.82rem">Видалити</button>';
-        } else {
-          actionBtns = '<span style="font-size:.76rem;color:var(--ink-soft);opacity:.8">Базовий відгук</span>';
-        }
-
-        html += '<div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">' +
-            '<div style="display:flex;align-items:center;gap:12px">' +
-              '<img src="' + photoSrc + '" style="width:42px;height:42px;border-radius:50%;object-fit:cover" onerror="this.src=\'assets/icons/school-emblem.jpg\'">' +
-              '<div>' +
-                '<div style="font-weight:700;font-size:.95rem;color:var(--ink)">' + window.schoolEsc(r.name) + ' <span style="font-size:.8rem;color:var(--ink-soft);font-weight:400">(' + window.schoolEsc(r.email || 'без пошти') + ')</span></div>' +
-                '<div style="display:flex;align-items:center;gap:8px;margin-top:2px">' +
-                  '<span style="font-size:.76rem;font-weight:700;color:var(--red)">' + window.schoolEsc(r.badgeLabel || r.badge || 'Учень') + '</span>' +
-                  '<span style="color:#f59e0b;font-size:.85rem">' + stars + '</span>' +
-                  '<span style="font-size:.74rem;color:var(--ink-soft)">' + window.schoolEsc(r.date) + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div style="display:flex;align-items:center;gap:8px">' + statusBadge + '</div>' +
-          '</div>' +
-          '<div style="font-size:.9rem;line-height:1.5;color:var(--ink);background:var(--surface);padding:12px 14px;border-radius:10px;border:1px solid var(--line)">' + window.schoolEsc(r.text) + '</div>' +
-          '<div style="display:flex;justify-content:flex-end;gap:8px">' + actionBtns + '</div>' +
-        '</div>';
-      });
-
-      listEl.innerHTML = html;
-
-      listEl.querySelectorAll('[data-approve]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = btn.getAttribute('data-approve');
-          var pList = getPendingReviews();
-          var item = null;
-          var newP = pList.filter(function(x) {
-            if (x.id === id) { item = x; return false; }
-            return true;
-          });
-          if (item) {
-            item.status = 'approved';
-            var aList = getApprovedReviews();
-            aList.push(item);
-            savePendingReviews(newP);
-            saveApprovedReviews(aList);
-            renderAdminReviews();
-          }
-        });
-      });
-
-      listEl.querySelectorAll('[data-unapprove]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var id = btn.getAttribute('data-unapprove');
-          var aList = getApprovedReviews();
-          var item = null;
-          var newA = aList.filter(function(x) {
-            if (x.id === id) { item = x; return false; }
-            return true;
-          });
-          if (item) {
-            item.status = 'pending';
-            var pList = getPendingReviews();
-            pList.push(item);
-            savePendingReviews(pList);
-            saveApprovedReviews(newA);
-            renderAdminReviews();
-          }
-        });
-      });
-
-      listEl.querySelectorAll('[data-delete]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          if (!confirm('Видалити цей відгук?')) return;
-          var id = btn.getAttribute('data-delete');
-          var pList = getPendingReviews();
-          savePendingReviews(pList.filter(function(x) { return x.id !== id; }));
-          renderAdminReviews();
-        });
-      });
-
-      listEl.querySelectorAll('[data-delete-approved]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          if (!confirm('Видалити цей відгук назавжди?')) return;
-          var id = btn.getAttribute('data-delete-approved');
-          var aList = getApprovedReviews();
-          saveApprovedReviews(aList.filter(function(x) { return x.id !== id; }));
-          renderAdminReviews();
-        });
-      });
-    }
-
-    renderAdminReviews();
-
-    var addBtn = document.getElementById('adminAddManualReviewBtn');
-    var modal = document.getElementById('adminManualReviewModal');
-    var closeM = document.getElementById('closeManualReviewModal');
-    var formM = document.getElementById('manualReviewForm');
-
-    if (addBtn && modal) {
-      addBtn.addEventListener('click', function() {
-        modal.style.display = 'flex';
-      });
-    }
-    if (closeM && modal) {
-      closeM.addEventListener('click', function() {
-        modal.style.display = 'none';
-      });
-    }
-    if (formM) {
-      formM.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var name = (document.getElementById('manualReviewName') || {}).value || 'Гість';
-        var badgeSel = document.getElementById('manualReviewBadge');
-        var badge = badgeSel ? badgeSel.value : 'school';
-        var badgeLabel = badgeSel ? badgeSel.options[badgeSel.selectedIndex].text : 'Учень';
-        var rating = parseInt((document.getElementById('manualReviewRating') || {}).value || '5', 10);
-        var text = (document.getElementById('manualReviewText') || {}).value || '';
-        var publishDirect = (document.getElementById('manualReviewPublishDirect') || {}).checked;
-
-        var rev = {
-          id: 'rev_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-          name: name.trim(),
-          email: 'додано адміністратором',
-          photo: 'assets/icons/school-emblem.jpg',
-          badge: badge,
-          badgeLabel: badgeLabel,
-          rating: rating,
-          text: text.trim(),
-          date: new Date().toLocaleDateString('uk-UA'),
-          status: publishDirect ? 'approved' : 'pending'
-        };
-
-        if (publishDirect) {
-          var aList = getApprovedReviews();
-          aList.unshift(rev);
-          saveApprovedReviews(aList);
-        } else {
-          var pList = getPendingReviews();
-          pList.unshift(rev);
-          savePendingReviews(pList);
-        }
-
-        formM.reset();
-        modal.style.display = 'none';
-        renderAdminReviews();
-      });
-    }
-  }
-
-})();
-</script>
+<dialog id="dlgAsk"><form method="dialog"><h2></h2><p></p><div class="row"><button class="btn sm" value="yes"></button><button class="btn sm ghost" value="no"></button></div></form></dialog>
+
+<dialog id="dlgList"><h2>Ще не на сайті</h2><ul class="changes" id="changesList"></ul><div class="row"><button class="btn sm" type="button" id="listPublish">Опублікувати</button><button class="btn sm ghost" type="button" data-close>Закрити</button></div></dialog>
+
+<dialog id="dlgPublish"><h2 id="pubTitle"></h2><p id="pubText" aria-live="polite"></p><div class="meter" id="pubMeter"><i></i></div><div class="row"><a class="btn sm" id="pubSite" href="index.html" target="_blank" hidden>Відкрити сайт</a><button class="btn sm ghost" type="button" data-close id="pubClose">Закрити</button></div></dialog>
+
+<dialog id="dlgPhoto"><img id="photoBig" alt=""><form id="photoForm"><label class="field"><span>Підпис</span><input name="caption" maxlength="80" autocomplete="off"></label><div class="row"><button class="btn sm" type="submit">Зберегти</button><button class="btn sm ghost" type="button" id="photoFirst">На початок</button><button class="btn sm ghost bad" type="button" id="photoDrop">Прибрати з галереї</button></div></form><button class="x" type="button" data-close aria-label="Закрити">&times;</button></dialog>
+
+<dialog id="dlgLink"><form id="linkForm"><h2>Куди веде посилання</h2><label class="field"><span>Сторінка сайту</span><select name="page"></select></label><label class="field"><span>Або адреса, телефон чи пошта</span><input name="url" autocomplete="off" placeholder="https://… або 096 000 0000"></label><div class="say bad" id="linkError" hidden></div><div class="row"><button class="btn sm" type="submit">Зберегти</button><button class="btn sm ghost" type="button" data-close>Скасувати</button></div></form></dialog>
+
+<dialog id="dlgText"><h2></h2><textarea rows="14" readonly></textarea><div class="row"><button class="btn sm ghost" type="button" data-close>Закрити</button></div></dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button"></button></div>
+<div class="busy" id="busy" hidden><div><i></i><span></span></div></div>
+<input type="file" id="filePick" accept="image/*" hidden>
+
+<template id="keyFormTpl">
+  <ol class="steps">
+    <li><a class="btn sm" target="_blank" rel="noopener" data-key-link>Створити ключ на GitHub</a><br>Увійдіть як власник сайту, <b>gaga050819</b>.</li>
+    <li>У частині <b>Repository access</b> виберіть <b>Only select repositories</b>, а в списку — <b>Polandsite3school</b>. Решту вже заповнено.</li>
+    <li>Унизу натисніть зелену кнопку <b>Generate token</b> і скопіюйте ключ. Він починається з <code>github_pat_</code>.</li>
+    <li>Вставте його сюди:</li>
+  </ol>
+  <form class="key-form">
+    <label class="field"><span>Ключ</span><input type="password" name="key" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <label class="check"><input type="checkbox" name="remember" checked><span>Пам'ятати на цьому пристрої. На чужому чи спільному комп'ютері зніміть позначку.</span></label>
+    <div class="say bad" role="alert" hidden></div>
+    <button class="btn sm" type="submit">Підключити ключ</button>
+  </form>
+  <p class="small">Нікому не надсилайте ключ у месенджерах: із ним можна змінити сайт.</p>
+</template>
+
+<script src="assets/js/admin-data.js?v=9"></script>
+<script src="assets/js/admin-editor.js?v=9"></script>
+<script src="assets/js/admin.js?v=9"></script>
 </body>
 </html>

@@ -5,66 +5,6 @@
   var overlay = document.getElementById('overlay');
   var progress = document.getElementById('progress');
 
-  function applySavedPageContent() {
-    var path = window.location.pathname;
-    var filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
-    if (filename.indexOf('.html') === -1) {
-      filename = filename ? (filename + '.html') : 'index.html';
-    }
-    var savedHtml = null;
-    var savedFooter = null;
-    try {
-      savedHtml = localStorage.getItem('school_page_main_' + filename);
-      savedFooter = localStorage.getItem('school_page_footer');
-      if (!savedHtml || !savedFooter) {
-        var rawContent = localStorage.getItem('school_site_content');
-        if (rawContent) {
-          var parsed = JSON.parse(rawContent);
-          if (parsed) {
-            if (!savedHtml && parsed.page_html && parsed.page_html[filename]) {
-              savedHtml = parsed.page_html[filename];
-            }
-            if (!savedFooter && parsed.page_footer) {
-              savedFooter = parsed.page_footer;
-            }
-          }
-        }
-      }
-    } catch(e) {}
-
-    if (savedHtml) {
-      if (filename === 'index.html' && (savedHtml.indexOf('id="reviews"') === -1 || savedHtml.indexOf('id="news"') === -1)) {
-        try {
-          localStorage.removeItem('school_page_main_index.html');
-        } catch(e) {}
-        savedHtml = null;
-      }
-    }
-
-    if (savedHtml) {
-      var mainEl = document.querySelector('main');
-      if (mainEl) {
-        var reviewsEl = mainEl.querySelector('#reviews');
-        mainEl.innerHTML = savedHtml;
-        if (reviewsEl && !mainEl.querySelector('#reviews')) {
-          var targetEl = mainEl.querySelector('#faq') || mainEl.querySelector('.strip');
-          if (targetEl) {
-            mainEl.insertBefore(reviewsEl, targetEl);
-          } else {
-            mainEl.appendChild(reviewsEl);
-          }
-        }
-      }
-    }
-    if (savedFooter) {
-      var footerEl = document.querySelector('footer');
-      if (footerEl) {
-        footerEl.innerHTML = savedFooter;
-      }
-    }
-  }
-  applySavedPageContent();
-
   // Екранує текст перед вставкою в HTML
   function esc(val) {
     return String(val === undefined || val === null ? '' : val).replace(/[&<>"']/g, function (ch) {
@@ -123,6 +63,14 @@
     toggle.addEventListener('click', function () {
       setMenu(!body.classList.contains('menu-open'));
     });
+  }
+
+  // На широкому екрані кнопки меню немає, тож відкрите меню треба закрити самим
+  if (window.matchMedia) {
+    var wide = window.matchMedia('(min-width:1261px)');
+    var onWide = function () { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else if (wide.addListener) wide.addListener(onWide);
   }
 
   if (overlay) {
@@ -313,7 +261,6 @@
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-  window.openLightboxWithSrc = openCustom;
 
   function openCustom(src) {
     if (!lightboxImg) return;
@@ -324,7 +271,6 @@
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-  window.openLightboxWithSrc = openCustom;
 
   function nextImage() {
     if (galleryImages.length > 1) {
@@ -838,7 +784,7 @@
           (function(targetNode, origText, phrase) {
             fetchDynamicTranslation(phrase, function(translated) {
               if (document.documentElement.lang === 'pl' && targetNode.parentElement) {
-                targetNode.nodeValue = origText.replace(phrase, translated);
+                targetNode.nodeValue = origText.replace(origText.trim(), function () { return translated; });
               }
             });
           })(node, orig, norm);
@@ -1004,138 +950,43 @@
   }
   initFAQ();
 
-  function applyDynamicContent(data) {
-    if (!data) return;
-    if (data.contacts) {
-      if (data.contacts.phone1) {
-        document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
-          el.href = 'tel:' + data.contacts.phone1;
-          el.textContent = data.contacts.phone1_display || data.contacts.phone1;
-        });
-      }
-      if (data.contacts.email) {
-        document.querySelectorAll('a[href^="mailto:"]').forEach(function(el) {
-          el.href = 'mailto:' + data.contacts.email;
-          el.textContent = data.contacts.email;
-        });
-      }
+  // Новини, відгуки та оголошення лежать в одному файлі; його оновлює панель керування
+  var contentPromise = null;
+  function loadContent() {
+    if (!contentPromise) {
+      contentPromise = fetch('assets/data/site-content.json', { cache: 'no-cache' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
     }
-
-    if (data.announcement && data.announcement.enabled && data.announcement.text) {
-      if (!document.getElementById('siteAnnouncement')) {
-        var bar = document.createElement('div');
-        bar.id = 'siteAnnouncement';
-        bar.className = 'site-announcement';
-        bar.innerHTML = '<span>' + esc(data.announcement.text) + '</span>';
-        var mainEl = document.querySelector('main');
-        if (mainEl && mainEl.parentNode) {
-          mainEl.parentNode.insertBefore(bar, mainEl);
-        }
-      }
-    }
-
-    var path = window.location.pathname.toLowerCase();
-    var pageKey = '';
-    if (path.indexOf('pro-mene') !== -1) pageKey = 'pro_mene';
-    else if (path.indexOf('prajs-list') !== -1) pageKey = 'prajs_list';
-    else if (path.indexOf('fotogalereya') !== -1) pageKey = 'fotogalereya';
-    else if (path.indexOf('ekskursiji') !== -1) pageKey = 'ekskursiji';
-    else if (path.indexOf('uroczystosci') !== -1) pageKey = 'uroczystosci';
-    else if (path.indexOf('kontakti') !== -1) pageKey = 'kontakti';
-    else if (path.indexOf('novyny') !== -1) pageKey = 'novyny';
-    else if (path.indexOf('index') !== -1 || path.endsWith('/') || path.endsWith('\\') || path === '') pageKey = 'index';
-
-    if (pageKey && data.pages && data.pages[pageKey]) {
-      var filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
-      if (filename.indexOf('.html') === -1) filename = filename ? (filename + '.html') : 'index.html';
-      var hasSavedPage = false;
-      try {
-        hasSavedPage = !!localStorage.getItem('school_page_main_' + filename);
-        if (!hasSavedPage && localRaw) {
-          var pLocal = JSON.parse(localRaw);
-          if (pLocal && pLocal.page_html && pLocal.page_html[filename]) hasSavedPage = true;
-        }
-      } catch(e) {}
-      if (!hasSavedPage) {
-        var pData = data.pages[pageKey];
-        var heroH1 = document.querySelector('.page-hero h1, .hero h1');
-        var heroP = document.querySelector('.page-hero p, .hero p');
-        if (heroH1 && pData.hero_title) heroH1.textContent = pData.hero_title;
-        if (heroP && pData.hero_subtitle) heroP.textContent = pData.hero_subtitle;
-      }
-    }
-
-    if (path.indexOf('fotogalereya') !== -1 && data.gallery) {
-      var grid = document.querySelector('.gallery-grid');
-      if (grid) {
-        if (data.gallery.deleted && data.gallery.deleted.length) {
-          var cards = grid.querySelectorAll('.gallery-card');
-          cards.forEach(function(card) {
-            var img = card.querySelector('img');
-            if (img) {
-              var s = img.getAttribute('src') || img.src || '';
-              data.gallery.deleted.forEach(function(delSrc) {
-                if (s.indexOf(delSrc) !== -1) {
-                  card.style.display = 'none';
-                }
-              });
-            }
-          });
-        }
-        if (data.gallery.added && data.gallery.added.length) {
-          data.gallery.added.forEach(function(item, idx) {
-            var card = document.createElement('div');
-            card.className = 'gallery-card reveal in';
-            card.setAttribute('data-lightbox', '');
-            card.innerHTML = '<img src="' + esc(item.src) + '" alt="' + esc(item.title || 'Фото') + '"><span class="gallery-badge">' + esc(item.title || ('Світлина +' + (idx + 1))) + '</span>';
-            grid.insertBefore(card, grid.firstChild);
-            card.addEventListener('click', function() {
-              if (window.openLightboxWithSrc) {
-                window.openLightboxWithSrc(item.src);
-              }
-            });
-          });
-        }
-      }
-    }
+    return contentPromise;
   }
 
-  function initDynamicContent() {
-    var localRaw = null;
-    try {
-      localRaw = localStorage.getItem('school_site_content');
-    } catch(e) {}
-    if (localRaw) {
-      try {
-        applyDynamicContent(JSON.parse(localRaw));
-      } catch(e) {}
-    } else {
-      fetch('assets/data/site-content.json')
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.page_html) {
-            var path = window.location.pathname;
-            var filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
-            if (filename.indexOf('.html') === -1) filename = filename ? (filename + '.html') : 'index.html';
-            if (data.page_html[filename]) {
-              var mainEl = document.querySelector('main');
-              if (mainEl && !localStorage.getItem('school_page_main_' + filename)) {
-                mainEl.innerHTML = data.page_html[filename];
-              }
-            }
-          }
-          if (data && data.page_footer) {
-            var footerEl = document.querySelector('footer');
-            if (footerEl && !localStorage.getItem('school_page_footer')) {
-              footerEl.innerHTML = data.page_footer;
-            }
-          }
-          applyDynamicContent(data);
-        })
-        .catch(function() {});
-    }
+  function showLoadError(grid, message) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:32px 20px;color:var(--ink-soft)">' + esc(message) + '</p>';
+    if (document.documentElement.lang === 'pl') applyLanguage('pl');
   }
-  initDynamicContent();
+
+  // 2026-11-14 -> 14.11.2026
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    return m ? m[3] + '.' + m[2] + '.' + m[1] : (iso || '');
+  }
+
+  function initAnnouncement() {
+    loadContent().then(function (data) {
+      var note = data.announcement;
+      var mainEl = document.querySelector('main');
+      if (!note || !note.enabled || !note.text || !mainEl) return;
+      var bar = document.createElement('div');
+      bar.id = 'siteAnnouncement';
+      bar.className = 'site-announcement';
+      bar.innerHTML = '<span>' + esc(note.text) + '</span>';
+      mainEl.parentNode.insertBefore(bar, mainEl);
+      if (document.documentElement.lang === 'pl') applyLanguage('pl');
+    }).catch(function () {});
+  }
+  initAnnouncement();
 
   function initSmartCaptchas() {
     document.querySelectorAll('.smart-captcha').forEach(function(sc) {
@@ -1160,21 +1011,11 @@
     var grid = document.getElementById('reviewsGrid');
     if (!grid) return;
 
-    var DEFAULT_REVIEWS = [];
-
-        function getAllApprovedReviews() {
-      var saved = [];
-      try {
-        var raw = localStorage.getItem('school_approved_reviews');
-        if (raw) saved = JSON.parse(raw);
-      } catch (e) {}
-      return DEFAULT_REVIEWS.concat(saved);
-    }
-
+    var reviews = [];
     var currentFilter = 'all';
 
     function renderReviews() {
-      var list = getAllApprovedReviews();
+      var list = reviews;
       if (currentFilter !== 'all') {
         list = list.filter(function(r) { return r.badge === currentFilter; });
       }
@@ -1209,7 +1050,7 @@
           '<p class="review-text">' + esc(item.text) + '</p>' +
           '<div class="review-footer">' +
             '<span>Підтверджений відгук</span>' +
-            '<time>' + esc(item.date) + '</time>' +
+            '<time>' + esc(formatDate(item.date)) + '</time>' +
           '</div>' +
         '</div>';
       });
@@ -1218,7 +1059,12 @@
       if (document.documentElement.lang === 'pl') applyLanguage('pl');
     }
 
-    renderReviews();
+    loadContent().then(function (data) {
+      reviews = data.reviews || [];
+      renderReviews();
+    }).catch(function () {
+      showLoadError(grid, 'Не вдалося завантажити відгуки. Оновіть сторінку.');
+    });
 
     document.querySelectorAll('.filter-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
@@ -1384,14 +1230,6 @@
           submitBtn.textContent = 'Надсилання...';
         }
 
-        var pendingList = [];
-        try {
-          var pRaw = localStorage.getItem('school_pending_reviews');
-          if (pRaw) pendingList = JSON.parse(pRaw);
-        } catch (err) {}
-        pendingList.push(newReview);
-        localStorage.setItem('school_pending_reviews', JSON.stringify(pendingList));
-
         var rHoneypot = document.getElementById('reviewHoneypot');
         var rHpVal = rHoneypot ? rHoneypot.value : '';
 
@@ -1434,34 +1272,13 @@
     var grid = document.getElementById('newsGrid');
     if (!grid) return;
 
-    var DEFAULT_NEWS = [];
-
-    function getAllNews() {
-      var saved = [];
-      try {
-        var raw = localStorage.getItem('school_news_list');
-        if (raw) saved = JSON.parse(raw);
-      } catch(e) {}
-
-      var deleted = [];
-      try {
-        var rawDel = localStorage.getItem('school_deleted_news');
-        if (rawDel) deleted = JSON.parse(rawDel);
-      } catch(e) {}
-
-      var baseList = DEFAULT_NEWS.filter(function(item) {
-        return deleted.indexOf(item.id) === -1;
-      });
-
-      return saved.concat(baseList);
-    }
-
+    var news = [];
     var filterContainer = document.getElementById('newsFilter');
     var isHomepage = !filterContainer;
     var currentFilter = 'all';
 
     function renderNews() {
-      var list = getAllNews();
+      var list = news;
       if (!isHomepage && currentFilter !== 'all') {
         list = list.filter(function(n) {
           var c = (n.category || '').toLowerCase().trim();
@@ -1482,11 +1299,12 @@
 
       var html = '';
       list.forEach(function(item, idx) {
-        var thumb = esc(item.photo || 'assets/img/web/img_45_IMG_6320.webp');
+        var thumb = esc(item.thumb || item.photo || 'assets/img/web/img_45_IMG_6320-640.webp');
         var badge = esc(item.category || 'Подія');
-        var date = esc(item.date);
+        var date = esc(formatDate(item.date));
         var title = esc(item.title);
-        var excerpt = esc(item.excerpt || (item.text ? item.text.substring(0, 140) + '...' : ''));
+        var text = (item.text || '').replace(/\s+/g, ' ');
+        var excerpt = esc(text.length > 140 ? text.substring(0, 140).trim() + '…' : text);
 
         html += '<article class="news-card reveal in" data-news-idx="' + idx + '">' +
           '<div class="news-thumb-box">' +
@@ -1537,9 +1355,13 @@
         }
       }
       if (modalBadge) modalBadge.textContent = item.category || 'Подія';
-      if (modalDateText) modalDateText.textContent = item.date || '';
+      if (modalDateText) modalDateText.textContent = formatDate(item.date);
       if (modalTitle) modalTitle.textContent = item.title || '';
-      if (modalText) modalText.textContent = item.text || item.excerpt || '';
+      if (modalText) {
+        modalText.innerHTML = (item.text || '').split(/\n+/).map(function (par) {
+          return '<p>' + esc(par) + '</p>';
+        }).join('');
+      }
       modal.style.display = 'flex';
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -1579,9 +1401,13 @@
       });
     }
 
-    renderNews();
+    loadContent().then(function (data) {
+      news = data.news || [];
+      renderNews();
+    }).catch(function () {
+      showLoadError(grid, 'Не вдалося завантажити новини. Оновіть сторінку.');
+    });
   }
   initNews();
-
 
 })();
